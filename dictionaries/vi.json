@@ -31,29 +31,29 @@
     "evidence": "Xem kỹ năng trong dự án",
     "skills": [
       {
-        "title": "Giao diện web",
-        "tools": "React · Next.js · TypeScript · Tailwind CSS",
-        "project": "project-kada",
-        "evidence": "Ứng dụng trong KADA"
+        "title": "Web full-stack",
+        "tools": "Next.js · TypeScript · PHP · MySQL · Redis",
+        "project": "project-homescope-sg",
+        "evidence": "Khám phá HomeScope SG"
       },
       {
-        "title": "Ứng dụng & dữ liệu",
-        "tools": "Node.js · MongoDB · Cloudinary",
-        "project": "project-tdtu-find",
-        "evidence": "Khám phá TDTU FIND"
+        "title": "Giao diện thời gian thực",
+        "tools": "React · TypeScript · TanStack Query · SVG · Canvas",
+        "project": "project-nexops-control",
+        "evidence": "Khám phá NexOps Control"
       },
       {
-        "title": "Thương mại điện tử",
-        "tools": "React · Tailwind CSS · TanStack Query",
-        "project": "project-ai-shoe",
-        "evidence": "Khám phá AI E-shoes Shop"
+        "title": "Công cụ tương tác",
+        "tools": "React · TypeScript · Vite · CodeMirror · Vitest",
+        "project": "project-learn-fe-path",
+        "evidence": "Khám phá FE System Design"
       }
     ]
   },
   "projects": {
     "eyebrow": "DỰ ÁN TIÊU BIỂU",
     "title": "Ý tưởng thành sản phẩm.",
-    "intro": "Một số dự án về website doanh nghiệp, thương mại điện tử và ứng dụng cộng đồng.",
+    "intro": "Một số dự án về ứng dụng web full-stack, bảng điều khiển thời gian thực và công cụ học tập tương tác.",
     "featured": "Dự án nổi bật",
     "more": "Xem thêm 3 dự án",
     "details": "Khám phá dự án",
@@ -65,29 +65,29 @@
     "contribution": "Đóng góp của tôi",
     "preview": "Ảnh giao diện",
     "items": {
-      "kada": {
-        "category": "WEBSITE DOANH NGHIỆP",
-        "summary": "Trang giới thiệu sản phẩm và dịch vụ KADA với bố cục rõ ràng, giúp khách truy cập tìm thông tin và gửi yêu cầu.",
-        "problem": "Giới thiệu công ty, sản phẩm và dịch vụ trong một trang chủ dễ tìm hiểu.",
-        "scope": "Các khu vực giới thiệu công ty, sản phẩm, dịch vụ và biểu mẫu liên hệ.",
-        "contribution": "Thiết kế và xây dựng trang chủ, tích hợp biểu mẫu liên hệ.",
+      "homescope-sg": {
+        "category": "CỔNG BẤT ĐỘNG SẢN",
+        "summary": "Cổng thông tin bất động sản Singapore full-stack kết hợp tìm kiếm đa bộ lọc trên bản đồ, trang chi tiết SSR, dữ liệu giao dịch HDB và trợ lý AI.",
+        "problem": "Xây dựng trải nghiệm tìm kiếm theo khung bản đồ nhanh, trang chi tiết tối ưu SEO và trợ lý AI an toàn trên dữ liệu nhà đất.",
+        "scope": "Bộ lọc đồng bộ URL, truy vấn không gian trên bản đồ, trang chi tiết SSR, xác thực JWT/refresh và chat AI streaming kèm bộ đệm Redis.",
+        "contribution": "Thiết kế và xây dựng trọn gói giao diện Next.js, API PHP Slim, truy vấn không gian MySQL, bộ đệm Redis và trợ lý AI streaming.",
+        "role": "Full-stack"
+      },
+      "nexops-control": {
+        "category": "BẢNG ĐIỀU KHIỂN VẬN HÀNH",
+        "summary": "Bảng điều khiển vận hành B2B và cấu trúc mạng thời gian thực với biểu đồ SVG tùy biến, quy trình canary rollout và bản đồ Canvas 5.000 nút.",
+        "problem": "Giữ cho dữ liệu giám sát mật độ cao, thao tác lạc quan và hàng nghìn nút mạng luôn phản hồi mượt ở 60fps.",
+        "scope": "Tổng quan KPI, sơ đồ đường ống và biểu đồ SVG, bảng ảo hóa 2.000 dòng, máy trạng thái rollout, mô phỏng lỗi và bản đồ Canvas 5.000 nút.",
+        "contribution": "Xây dựng kiến trúc React + TypeScript strict, luồng TanStack Query tối ưu, biểu đồ SVG tùy biến và bộ dựng Canvas dùng spatial hash.",
+        "role": "Frontend & Trực quan hóa"
+      },
+      "learn-fe-path": {
+        "category": "NỀN TẢNG HỌC TƯƠNG TÁC",
+        "summary": "Studio học thiết kế hệ thống Front End tương tác gồm 86 kỹ năng cốt lõi, 17 mô phỏng trực quan, 37 bài thử thách có test tự động và sandbox offline.",
+        "problem": "Biến các kiến thức thiết kế hệ thống Front End trừu tượng thành mô hình trực quan và bài thực hành chạy ngay trên trình duyệt.",
+        "scope": "86 bài học song ngữ, 17 lab mô phỏng, 37 bài code test tự động, tình huống thiết kế RADIO, Quiz Arena và sandbox chạy offline.",
+        "contribution": "Thiết kế và phát triển nền tảng React song ngữ, các mô phỏng trực quan, sandbox CodeMirror/Sucrase và hệ thống chấm bài tự động.",
         "role": "Thiết kế & Frontend"
-      },
-      "ai-shoe": {
-        "category": "THƯƠNG MẠI ĐIỆN TỬ",
-        "summary": "Cửa hàng giày trực tuyến kết hợp trải nghiệm mua sắm và trợ lý gợi ý sản phẩm bằng AI.",
-        "problem": "Giúp người mua tìm sản phẩm phù hợp trong danh mục giày trực tuyến.",
-        "scope": "Giao diện cửa hàng, khám phá sản phẩm và trợ lý gợi ý theo nhu cầu mua sắm.",
-        "contribution": "Phụ trách phát triển giao diện Frontend bằng React cho cửa hàng giày trực tuyến.",
-        "role": "Frontend"
-      },
-      "tdtu-find": {
-        "category": "ỨNG DỤNG CỘNG ĐỒNG",
-        "summary": "Ứng dụng tìm đồ thất lạc cho sinh viên: đăng thông tin đồ mất hoặc nhặt được, kèm ảnh và cách liên hệ.",
-        "problem": "Kết nối người mất đồ và người nhặt được trong cộng đồng sinh viên.",
-        "scope": "Đăng tin, mô tả vật phẩm, hình ảnh và thông tin liên hệ.",
-        "contribution": "Phụ trách cả giao diện Frontend và Backend cho ứng dụng tìm đồ thất lạc.",
-        "role": "Frontend & Backend"
       },
       "richard": {
         "category": "NỀN TẢNG NỘI DUNG",
@@ -97,13 +97,13 @@
         "contribution": "",
         "role": ""
       },
-      "drink-shop": {
+      "ai-shoe": {
         "category": "THƯƠNG MẠI ĐIỆN TỬ",
-        "summary": "Ứng dụng mua nước trực tuyến với danh mục sản phẩm, giỏ hàng và khu vực quản lý cửa hàng.",
-        "problem": "Kết nối trải nghiệm mua hàng với việc quản lý sản phẩm và đơn hàng.",
-        "scope": "Danh mục, giỏ hàng, quản lý tồn kho, đơn hàng và báo cáo bán hàng.",
-        "contribution": "",
-        "role": ""
+        "summary": "Cửa hàng giày trực tuyến kết hợp trải nghiệm mua sắm và trợ lý gợi ý sản phẩm bằng AI.",
+        "problem": "Giúp người mua tìm sản phẩm phù hợp trong danh mục giày trực tuyến.",
+        "scope": "Giao diện cửa hàng, khám phá sản phẩm và trợ lý gợi ý theo nhu cầu mua sắm.",
+        "contribution": "Phụ trách phát triển giao diện Frontend bằng React cho cửa hàng giày trực tuyến.",
+        "role": "Frontend"
       },
       "app-marketplace": {
         "category": "SẢN PHẨM SỐ",

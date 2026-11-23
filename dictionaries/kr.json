@@ -31,29 +31,29 @@
     "evidence": "프로젝트에서 기술 살펴보기",
     "skills": [
       {
-        "title": "웹 인터페이스",
-        "tools": "React · Next.js · TypeScript · Tailwind CSS",
-        "project": "project-kada",
-        "evidence": "KADA 프로젝트 보기"
+        "title": "풀스택 웹",
+        "tools": "Next.js · TypeScript · PHP · MySQL · Redis",
+        "project": "project-homescope-sg",
+        "evidence": "HomeScope SG 보기"
       },
       {
-        "title": "애플리케이션과 데이터",
-        "tools": "Node.js · MongoDB · Cloudinary",
-        "project": "project-tdtu-find",
-        "evidence": "TDTU FIND 보기"
+        "title": "실시간 UI 및 Canvas",
+        "tools": "React · TypeScript · TanStack Query · SVG · Canvas",
+        "project": "project-nexops-control",
+        "evidence": "NexOps Control 보기"
       },
       {
-        "title": "전자상거래",
-        "tools": "React · Tailwind CSS · TanStack Query",
-        "project": "project-ai-shoe",
-        "evidence": "AI E-shoes Shop 보기"
+        "title": "인터랙티브 도구",
+        "tools": "React · TypeScript · Vite · CodeMirror · Vitest",
+        "project": "project-learn-fe-path",
+        "evidence": "FE System Design 보기"
       }
     ]
   },
   "projects": {
     "eyebrow": "주요 프로젝트",
     "title": "아이디어를 제품으로.",
-    "intro": "기업 웹사이트, 전자상거래와 커뮤니티 애플리케이션 프로젝트를 소개합니다.",
+    "intro": "풀스택 웹 애플리케이션, 실시간 운영 콘솔 및 인터랙티브 학습 도구 프로젝트를 소개합니다.",
     "featured": "주요 프로젝트",
     "more": "프로젝트 3개 더 보기",
     "details": "프로젝트 자세히 보기",
@@ -65,29 +65,29 @@
     "contribution": "담당한 작업",
     "preview": "인터페이스 이미지",
     "items": {
-      "kada": {
-        "category": "기업 웹사이트",
-        "summary": "KADA의 제품과 서비스를 명확하게 소개하고 정보 탐색과 문의를 돕는 홈페이지.",
-        "problem": "회사, 제품, 서비스를 이해하기 쉬운 홈페이지로 소개하는 것.",
-        "scope": "회사 소개, 제품 및 서비스 소개, 문의 양식.",
-        "contribution": "홈페이지를 디자인하고 구현했으며 문의 양식을 통합했습니다.",
+      "homescope-sg": {
+        "category": "부동산 포털",
+        "summary": "다중 필터 지도 검색, SSR 매물 페이지, HDB 실거래 내역과 가드형 AI 어드바이저를 결합한 싱가포르 부동산 포털.",
+        "problem": "빠른 지도 영역 검색, SEO에 강한 매물 상세 페이지, 신뢰할 수 있는 AI 상담을 함께 제공하는 것.",
+        "scope": "URL 동기화 검색, 공간 인덱스 지도 조회, SSR 매물·거래 페이지, JWT 인증과 Redis 캐시 기반 스트리밍 AI 채팅.",
+        "contribution": "Next.js 프론트엔드, Slim PHP API, MySQL 공간 검색, Redis 캐시와 스트리밍 AI 어드바이저를 설계하고 구현했습니다.",
+        "role": "풀스택"
+      },
+      "nexops-control": {
+        "category": "운영 콘솔",
+        "summary": "커스텀 SVG 차트, 카나리 롤아웃 워크플로, 5,000개 노드의 HTML5 Canvas를 갖춘 B2B 실시간 운영·토폴로지 콘솔.",
+        "problem": "고밀도 텔레메트리, 낙관적 업데이트, 수천 개 노드의 토폴로지를 60fps로 매끄럽게 유지하는 것.",
+        "scope": "실시간 KPI, SVG 파이프라인·분석 차트, 2,000행 가상 테이블, 롤아웃 FSM, 카오스 시뮬레이터, 5,000노드 Canvas 맵.",
+        "contribution": "React와 strict TypeScript 아키텍처, TanStack Query 낙관적 흐름, 커스텀 SVG 시각화 및 공간 해시 Canvas 렌더러를 구현했습니다.",
+        "role": "프론트엔드 · 데이터 시각화"
+      },
+      "learn-fe-path": {
+        "category": "인터랙티브 학습 스튜디오",
+        "summary": "86개 핵심 역량, 17개 인터랙티브 랩, 37개 단위 테스트 코딩 챌린지와 오프라인 샌드박스를 갖춘 프론트엔드 시스템 설계 스튜디오.",
+        "problem": "추상적인 프론트엔드 시스템 설계 주제를 직접 실험하고 검증할 수 있는 시각적 학습 환경으로 만드는 것.",
+        "scope": "86개 이중언어 가이드, 17개 시각화 랩, 37개 자동 채점 챌린지, RADIO 설계 시나리오, 퀴즈 아레나와 브라우저 샌드박스.",
+        "contribution": "이중언어 React 스튜디오, 인터랙티브 시각화 랩, CodeMirror/Sucrase 브라우저 샌드박스와 자동 테스트 러너를 설계·구현했습니다.",
         "role": "디자인 및 프론트엔드"
-      },
-      "ai-shoe": {
-        "category": "전자상거래",
-        "summary": "상품 탐색과 AI 추천 도우미를 결합한 온라인 신발 쇼핑몰.",
-        "problem": "온라인 신발 카탈로그에서 적합한 상품을 찾도록 돕는 것.",
-        "scope": "쇼핑몰 화면, 상품 탐색, 쇼핑 추천 도우미.",
-        "contribution": "온라인 신발 쇼핑몰의 React 프론트엔드 개발을 담당했습니다.",
-        "role": "프론트엔드"
-      },
-      "tdtu-find": {
-        "category": "커뮤니티 애플리케이션",
-        "summary": "사진과 연락처를 포함한 분실물·습득물 게시글을 올릴 수 있는 학생용 애플리케이션.",
-        "problem": "물건을 잃어버린 학생과 습득한 사람을 연결하는 것.",
-        "scope": "분실물·습득물 게시글, 물품 설명, 사진과 연락처.",
-        "contribution": "분실물·습득물 애플리케이션의 프론트엔드와 백엔드를 모두 담당했습니다.",
-        "role": "프론트엔드 및 백엔드"
       },
       "richard": {
         "category": "콘텐츠 플랫폼",
@@ -97,13 +97,13 @@
         "contribution": "",
         "role": ""
       },
-      "drink-shop": {
+      "ai-shoe": {
         "category": "전자상거래",
-        "summary": "상품 카탈로그, 장바구니와 매장 관리 화면을 갖춘 온라인 음료 쇼핑몰.",
-        "problem": "쇼핑 경험과 상품·주문 관리를 연결하는 것.",
-        "scope": "상품 목록, 장바구니, 재고·주문 관리와 판매 보고서.",
-        "contribution": "",
-        "role": ""
+        "summary": "상품 탐색과 AI 추천 도우미를 결합한 온라인 신발 쇼핑몰.",
+        "problem": "온라인 신발 카탈로그에서 적합한 상품을 찾도록 돕는 것.",
+        "scope": "쇼핑몰 화면, 상품 탐색, 쇼핑 추천 도우미.",
+        "contribution": "온라인 신발 쇼핑몰의 React 프론트엔드 개발을 담당했습니다.",
+        "role": "프론트엔드"
       },
       "app-marketplace": {
         "category": "디지털 제품",

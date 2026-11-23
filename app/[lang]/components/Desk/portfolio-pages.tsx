@@ -247,6 +247,9 @@ export function makePortfolioPages(
                   />
                   <p>{d.projects.items[project.id].scope}</p>
                   <p>{project.technologies.join(" · ")}</p>
+                  {(project.website || project.repository || project.video) && (
+                    <ProjectLinks project={project} dictionary={d.projects} />
+                  )}
                 </details>
               </article>
             ))}

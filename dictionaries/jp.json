@@ -31,29 +31,29 @@
     "evidence": "制作事例でスキルを見る",
     "skills": [
       {
-        "title": "Webインターフェース",
-        "tools": "React · Next.js · TypeScript · Tailwind CSS",
-        "project": "project-kada",
-        "evidence": "KADAの事例を見る"
+        "title": "フルスタックWeb",
+        "tools": "Next.js · TypeScript · PHP · MySQL · Redis",
+        "project": "project-homescope-sg",
+        "evidence": "HomeScope SGを見る"
       },
       {
-        "title": "アプリとデータ",
-        "tools": "Node.js · MongoDB · Cloudinary",
-        "project": "project-tdtu-find",
-        "evidence": "TDTU FINDを見る"
+        "title": "リアルタイムUIとCanvas",
+        "tools": "React · TypeScript · TanStack Query · SVG · Canvas",
+        "project": "project-nexops-control",
+        "evidence": "NexOps Controlを見る"
       },
       {
-        "title": "ECサイト",
-        "tools": "React · Tailwind CSS · TanStack Query",
-        "project": "project-ai-shoe",
-        "evidence": "AI E-shoes Shopを見る"
+        "title": "インタラクティブ学習ツール",
+        "tools": "React · TypeScript · Vite · CodeMirror · Vitest",
+        "project": "project-learn-fe-path",
+        "evidence": "FE System Designを見る"
       }
     ]
   },
   "projects": {
     "eyebrow": "主な制作事例",
     "title": "アイデアを形に。",
-    "intro": "企業サイト、ECサイト、コミュニティ向けアプリケーションの制作事例です。",
+    "intro": "フルスタックWebアプリ、リアルタイム運用コンソール、インタラクティブ学習ツールの制作事例です。",
     "featured": "主な制作事例",
     "more": "ほかの3件を見る",
     "details": "プロジェクトの詳細",
@@ -65,29 +65,29 @@
     "contribution": "担当したこと",
     "preview": "インターフェース画像",
     "items": {
-      "kada": {
-        "category": "企業サイト",
-        "summary": "KADAの製品とサービスをわかりやすく紹介し、情報の検索とお問い合わせを支えるホームページ。",
-        "problem": "会社、製品、サービスをわかりやすいホームページで紹介すること。",
-        "scope": "会社紹介、製品・サービス紹介、お問い合わせフォーム。",
-        "contribution": "ホームページのデザイン・実装とお問い合わせフォームの組み込み。",
+      "homescope-sg": {
+        "category": "不動産ポータル",
+        "summary": "多条件の地図検索、SSR物件ページ、HDB取引履歴、ガード付きAIアドバイザーを備えたシンガポール不動産ポータル。",
+        "problem": "地図範囲での高速な物件検索、SEO対応の詳細ページ、信頼できるAI案内を両立すること。",
+        "scope": "URL連動検索、空間インデックス地図検索、SSR物件・取引履歴ページ、JWT認証、Redisキャッシュ付きAIチャット。",
+        "contribution": "Next.jsフロントエンド、Slim PHP API、MySQL空間検索、Redisキャッシュ、ストリーミングAIアドバイザーを設計・実装。",
+        "role": "フルスタック"
+      },
+      "nexops-control": {
+        "category": "運用コンソール",
+        "summary": "カスタムSVGチャート、カナリアロールアウト制御、5,000ノードのHTML5 Canvasを備えたB2Bリアルタイム運用コンソール。",
+        "problem": "高密度テレメトリ、楽観的更新、数千ノードのトポロジー描画を60fpsで快適に保つこと。",
+        "scope": "KPI概要、SVGパイプラインと分析チャート、2,000行仮想テーブル、ロールアウトFSM、カオス検証、5,000ノードCanvasマップ。",
+        "contribution": "Reactと厳格なTypeScript設計、TanStack Queryの楽観的更新、カスタムSVG可視化、空間ハッシュCanvas描画を実装。",
+        "role": "フロントエンド・可視化"
+      },
+      "learn-fe-path": {
+        "category": "インタラクティブ学習",
+        "summary": "86のコアスキル、17の視覚ラボ、37のテスト付きコーディング課題、オフラインサンドボックスを備えたFEシステム設計スタジオ。",
+        "problem": "抽象的なフロントエンド設計の知識を、手を動かして理解できる視覚ラボと実践課題に落とし込むこと。",
+        "scope": "86のバイリンガル解説、17のインタラクティブラボ、37の自動テスト課題、RADIO設計演習、クイズ、ブラウザ内サンドボックス。",
+        "contribution": "バイリンガルReactスタジオ、視覚シミュレーター、CodeMirror/Sucraseのオフラインサンドボックスと自動採点を設計・実装。",
         "role": "デザイン・フロントエンド"
-      },
-      "ai-shoe": {
-        "category": "ECサイト",
-        "summary": "商品探しとAIによる商品提案アシスタントを組み合わせたオンラインシューズストア。",
-        "problem": "オンラインのシューズカタログから適した商品を探しやすくすること。",
-        "scope": "ストア画面、商品検索、買い物を支援する提案アシスタント。",
-        "contribution": "オンラインシューズストアのReactフロントエンドを担当。",
-        "role": "フロントエンド"
-      },
-      "tdtu-find": {
-        "category": "コミュニティアプリ",
-        "summary": "紛失物・拾得物の情報を写真や連絡先とともに掲載できる、学生向けのアプリ。",
-        "problem": "物をなくした学生と拾った人をつなぐこと。",
-        "scope": "紛失物・拾得物の投稿、説明、画像、連絡先。",
-        "contribution": "紛失物・拾得物アプリのフロントエンドとバックエンドの両方を担当。",
-        "role": "フロントエンド・バックエンド"
       },
       "richard": {
         "category": "コンテンツプラットフォーム",
@@ -97,13 +97,13 @@
         "contribution": "",
         "role": ""
       },
-      "drink-shop": {
+      "ai-shoe": {
         "category": "ECサイト",
-        "summary": "商品カタログ、カート、店舗管理画面を備えた飲料のオンラインショップ。",
-        "problem": "買い物の流れと商品・注文管理をつなぐこと。",
-        "scope": "商品一覧、カート、在庫・注文管理、売上レポート。",
-        "contribution": "",
-        "role": ""
+        "summary": "商品探しとAIによる商品提案アシスタントを組み合わせたオンラインシューズストア。",
+        "problem": "オンラインのシューズカタログから適した商品を探しやすくすること。",
+        "scope": "ストア画面、商品検索、買い物を支援する提案アシスタント。",
+        "contribution": "オンラインシューズストアのReactフロントエンドを担当。",
+        "role": "フロントエンド"
       },
       "app-marketplace": {
         "category": "デジタル製品",

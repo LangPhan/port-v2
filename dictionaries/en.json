@@ -31,29 +31,29 @@
     "evidence": "See these skills in practice",
     "skills": [
       {
-        "title": "Web interfaces",
-        "tools": "React · Next.js · TypeScript · Tailwind CSS",
-        "project": "project-kada",
-        "evidence": "Explore the KADA website"
+        "title": "Full-stack web",
+        "tools": "Next.js · TypeScript · PHP · MySQL · Redis",
+        "project": "project-homescope-sg",
+        "evidence": "Explore HomeScope SG"
       },
       {
-        "title": "Applications & data",
-        "tools": "Node.js · MongoDB · Cloudinary",
-        "project": "project-tdtu-find",
-        "evidence": "Explore TDTU FIND"
+        "title": "Real-time UI & Canvas",
+        "tools": "React · TypeScript · TanStack Query · SVG · Canvas",
+        "project": "project-nexops-control",
+        "evidence": "Explore NexOps Control"
       },
       {
-        "title": "E-commerce",
-        "tools": "React · Tailwind CSS · TanStack Query",
-        "project": "project-ai-shoe",
-        "evidence": "Explore AI E-shoes Shop"
+        "title": "Interactive tooling",
+        "tools": "React · TypeScript · Vite · CodeMirror · Vitest",
+        "project": "project-learn-fe-path",
+        "evidence": "Explore FE System Design"
       }
     ]
   },
   "projects": {
     "eyebrow": "SELECTED WORK",
     "title": "Ideas into products.",
-    "intro": "A selection of business websites, e-commerce experiences and community applications.",
+    "intro": "A selection of full-stack web applications, real-time operations consoles, and interactive learning tools.",
     "featured": "Featured projects",
     "more": "View 3 more projects",
     "details": "Explore project",
@@ -65,29 +65,29 @@
     "contribution": "My contribution",
     "preview": "Interface preview",
     "items": {
-      "kada": {
-        "category": "BUSINESS WEBSITE",
-        "summary": "A clear introduction to KADA's products and services, helping visitors find information and send enquiries.",
-        "problem": "Present the company, products and services through an approachable homepage.",
-        "scope": "Company introduction, product and service sections, and a contact form.",
-        "contribution": "Designed and built the homepage and integrated the contact form.",
+      "homescope-sg": {
+        "category": "PROPERTY PORTAL",
+        "summary": "A full-stack Singapore property portal combining multi-filter map search, SSR listing pages, HDB resale history, and a guarded AI advisor.",
+        "problem": "Deliver fast map-viewport property discovery, SEO-ready listing pages, and trustworthy AI assistance over live catalogue data.",
+        "scope": "URL-synced search, spatial map queries, SSR listing & resale pages, JWT/refresh auth, and streaming AI chat with Redis caching.",
+        "contribution": "Architected and built the Next.js frontend, Slim PHP REST API, MySQL spatial search, Redis caching, and streaming AI advisor.",
+        "role": "Full-stack"
+      },
+      "nexops-control": {
+        "category": "OPERATIONS CONSOLE",
+        "summary": "A B2B real-time operations and mesh topology console featuring custom SVG charts, canary rollout workflows, and a 5,000-node HTML5 Canvas.",
+        "problem": "Keep high-density telemetry, optimistic mutations, and thousands of live topology nodes responsive at 60fps.",
+        "scope": "Real-time KPI overview, SVG pipeline & analytics charts, 2,000-row virtual table, rollout FSM, chaos simulator, and 5,000-node Canvas map.",
+        "contribution": "Built the React + strict TypeScript architecture, TanStack Query optimistic flows, custom SVG visualizations, and spatial-hashed Canvas renderer.",
+        "role": "Frontend & Data Viz"
+      },
+      "learn-fe-path": {
+        "category": "LEARNING STUDIO",
+        "summary": "An interactive Front End System Design studio with 86 core skills, 17 visual labs, 37 unit-tested coding challenges, and an offline code sandbox.",
+        "problem": "Turn abstract front-end system design topics into hands-on mental models, interactive simulations, and runnable exercises.",
+        "scope": "86 bilingual skill guides, 17 interactive labs, 37 automated coding challenges, RADIO design scenarios, Quiz Arena, and browser sandbox.",
+        "contribution": "Designed and built the bilingual React studio, interactive visualizers, in-browser Sucrase/CodeMirror sandbox, and automated test runner.",
         "role": "Design & Frontend"
-      },
-      "ai-shoe": {
-        "category": "E-COMMERCE",
-        "summary": "An online shoe store combining product discovery with an AI-powered recommendation assistant.",
-        "problem": "Help shoppers find suitable products in an online shoe catalogue.",
-        "scope": "Storefront, product discovery and an assistant for shopping recommendations.",
-        "contribution": "Responsible for the React frontend of the online shoe store.",
-        "role": "Frontend"
-      },
-      "tdtu-find": {
-        "category": "COMMUNITY APPLICATION",
-        "summary": "A lost-and-found application for students, with item listings, photos and contact information.",
-        "problem": "Connect students who have lost items with people who have found them.",
-        "scope": "Lost-and-found listings, item descriptions, images and contact details.",
-        "contribution": "Responsible for both the frontend and backend of the lost-and-found application.",
-        "role": "Frontend & Backend"
       },
       "richard": {
         "category": "CONTENT PLATFORM",
@@ -97,13 +97,13 @@
         "contribution": "",
         "role": ""
       },
-      "drink-shop": {
+      "ai-shoe": {
         "category": "E-COMMERCE",
-        "summary": "An online water shop with a product catalogue, shopping cart and store management area.",
-        "problem": "Connect the shopping experience with product and order management.",
-        "scope": "Product catalogue, cart, inventory, orders and sales reports.",
-        "contribution": "",
-        "role": ""
+        "summary": "An online shoe store combining product discovery with an AI-powered recommendation assistant.",
+        "problem": "Help shoppers find suitable products in an online shoe catalogue.",
+        "scope": "Storefront, product discovery and an assistant for shopping recommendations.",
+        "contribution": "Responsible for the React frontend of the online shoe store.",
+        "role": "Frontend"
       },
       "app-marketplace": {
         "category": "DIGITAL PRODUCTS",

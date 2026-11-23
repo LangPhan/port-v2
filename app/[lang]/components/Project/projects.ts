@@ -1,17 +1,17 @@
 import type { StaticImageData } from "next/image";
-import kada from "../../../../public/kada.png";
-import shoe from "../../../../public/shoeAI.png";
-import find from "../../../../public/tdtufind.png";
+import homescopeSg from "../../../../public/homescope-sg.png";
+import nexopsControl from "../../../../public/nexops-control.png";
+import learnFePath from "../../../../public/learn-fe-path.png";
 import richard from "../../../../public/richard.png";
-import drink from "../../../../public/drinkshop.png";
+import shoe from "../../../../public/shoeAI.png";
 import marketplace from "../../../../public/appstore.png";
 
 export type ProjectId =
-  | "kada"
-  | "ai-shoe"
-  | "tdtu-find"
+  | "homescope-sg"
+  | "nexops-control"
+  | "learn-fe-path"
   | "richard"
-  | "drink-shop"
+  | "ai-shoe"
   | "app-marketplace";
 export type PortfolioProject = {
   id: ProjectId;
@@ -26,10 +26,55 @@ export type PortfolioProject = {
 // Only publish links already supplied with the portfolio. Do not infer repositories.
 export const projects: readonly PortfolioProject[] = [
   {
-    id: "kada",
-    title: "KADA",
-    image: kada,
-    technologies: ["Next.js", "React", "Tailwind CSS"],
+    id: "homescope-sg",
+    title: "HomeScope SG",
+    image: homescopeSg,
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "TanStack Query",
+      "PHP",
+      "MySQL",
+      "Redis",
+    ],
+    website: "https://homescope-sg.vercel.app",
+    repository: "https://github.com/LangPhan/homescope-sg",
+  },
+  {
+    id: "nexops-control",
+    title: "NexOps Control",
+    image: nexopsControl,
+    technologies: [
+      "React 18",
+      "TypeScript",
+      "TanStack Query",
+      "Vite",
+      "SVG",
+      "HTML5 Canvas",
+    ],
+    website: "https://nexops-control.vercel.app",
+    repository: "https://github.com/LangPhan/nexops-control",
+  },
+  {
+    id: "learn-fe-path",
+    title: "FE System Design",
+    image: learnFePath,
+    technologies: [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "CodeMirror",
+      "Vitest",
+    ],
+    website: "https://learn-fe-path.vercel.app",
+    repository: "https://github.com/LangPhan/learn-fe-path",
+  },
+  {
+    id: "richard",
+    title: "Richard Tran Copywriter",
+    image: richard,
+    technologies: ["WordPress"],
   },
   {
     id: "ai-shoe",
@@ -45,32 +90,6 @@ export const projects: readonly PortfolioProject[] = [
     ],
     repository: "https://github.com/LangPhan/shoestoreFE",
     video: "https://youtu.be/-g7RMQeTOeA",
-  },
-  {
-    id: "tdtu-find",
-    title: "TDTU FIND",
-    image: find,
-    technologies: [
-      "React",
-      "Node.js",
-      "MongoDB",
-      "Cloudinary",
-      "Tailwind CSS",
-      "shadcn/ui",
-    ],
-    repository: "https://github.com/LangPhan/tdtufind",
-  },
-  {
-    id: "richard",
-    title: "Richard Tran Copywriter",
-    image: richard,
-    technologies: ["WordPress"],
-  },
-  {
-    id: "drink-shop",
-    title: "Drink Water Shop",
-    image: drink,
-    technologies: ["Spring", "MySQL", "HTML", "CSS", "Bootstrap"],
   },
   {
     id: "app-marketplace",

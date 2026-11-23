@@ -45,8 +45,13 @@ for (const [route, tag] of Object.entries(locales)) {
       200,
     );
     for (const url of [
+      "https://github.com/LangPhan/homescope-sg",
+      "https://homescope-sg.vercel.app",
+      "https://github.com/LangPhan/nexops-control",
+      "https://nexops-control.vercel.app",
+      "https://github.com/LangPhan/learn-fe-path",
+      "https://learn-fe-path.vercel.app",
       "https://github.com/LangPhan/shoestoreFE",
-      "https://github.com/LangPhan/tdtufind",
       "https://youtu.be/-g7RMQeTOeA",
     ])
       assert.ok(html.includes(`href="${url}"`), url);

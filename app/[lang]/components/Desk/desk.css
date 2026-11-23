@@ -1251,12 +1251,8 @@ html[lang="vi"] .paper-content h3 {
   object-fit: cover;
   object-position: top;
 }
-.print-ai-shoe {
+.print-nexops-control {
   transform: rotate(3deg);
-}
-.print-tdtu-find img {
-  object-fit: contain;
-  background: #e6e8d9;
 }
 .project-print figcaption {
   font:

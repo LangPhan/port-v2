@@ -160,22 +160,22 @@ export default function PortfolioDesk({
       if (!hash || hash === "top") return;
       let index = chapters.findIndex((item) => item.id === hash);
       let side = 0;
-      if (hash === "project-kada") {
+      if (hash === "project-homescope-sg") {
         index = 2;
         side = 1;
       }
-      if (hash === "project-ai-shoe") {
+      if (hash === "project-nexops-control") {
         index = 3;
         side = 1;
       }
-      if (hash === "project-tdtu-find") {
+      if (hash === "project-learn-fe-path") {
         index = 4;
         side = 1;
       }
       if (
         [
           "project-richard",
-          "project-drink-shop",
+          "project-ai-shoe",
           "project-app-marketplace",
         ].includes(hash)
       ) {
