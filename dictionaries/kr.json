@@ -32,28 +32,28 @@
     "skills": [
       {
         "title": "풀스택 웹",
-        "tools": "Next.js · TypeScript · PHP · MySQL · Redis",
-        "project": "project-homescope-sg",
-        "evidence": "HomeScope SG 보기"
+        "tools": "Next.js · TypeScript · Spring Boot · PostgreSQL · Redis",
+        "project": "project-dat-commerce",
+        "evidence": "Dat Commerce 보기"
       },
       {
-        "title": "실시간 UI 및 Canvas",
-        "tools": "React · TypeScript · TanStack Query · SVG · Canvas",
-        "project": "project-nexops-control",
-        "evidence": "NexOps Control 보기"
+        "title": "디자인 시스템 및 Motion UI",
+        "tools": "Next.js · React · TypeScript · Tailwind CSS · Motion",
+        "project": "project-dat-ui",
+        "evidence": "Dat UI 보기"
       },
       {
-        "title": "인터랙티브 도구",
-        "tools": "React · TypeScript · Vite · CodeMirror · Vitest",
-        "project": "project-learn-fe-path",
-        "evidence": "FE System Design 보기"
+        "title": "인터랙티브 스튜디오 및 3D",
+        "tools": "Next.js · React · TypeScript · GSAP · Three.js",
+        "project": "project-dev-path",
+        "evidence": "DevPath Studio 보기"
       }
     ]
   },
   "projects": {
     "eyebrow": "주요 프로젝트",
     "title": "아이디어를 제품으로.",
-    "intro": "풀스택 웹 애플리케이션, 실시간 운영 콘솔 및 인터랙티브 학습 도구 프로젝트를 소개합니다.",
+    "intro": "풀스택 AI 커머스 플랫폼, 모션 UI 레지스트리, 인터랙티브 학습 스튜디오, 3D 및 에디토리얼 웹 프로젝트를 소개합니다.",
     "featured": "주요 프로젝트",
     "more": "프로젝트 3개 더 보기",
     "details": "프로젝트 자세히 보기",
@@ -65,6 +65,62 @@
     "contribution": "담당한 작업",
     "preview": "인터페이스 이미지",
     "items": {
+      "dat-commerce": {
+        "category": "AI 커머스 · CMS",
+        "summary": "Next.js 16과 Spring Boot 3.4를 결합한 AI 네이티브 멀티 카테고리 이커머스, 스키마 기반 CMS 및 제어형 AI 오퍼레이터 플랫폼.",
+        "problem": "실시간 스토어 편집, 버전 관리 CMS 스키마, AI 도구 기반 매장 운영을 안전하고 롤백 가능하게 유지하는 것.",
+        "scope": "스토어프론트, 관리자 대시보드, 비주얼 에디터, Spring Boot 모놀리스, PostgreSQL/Redis, 20개 도구 SSE AI 오퍼레이터.",
+        "contribution": "Next.js 16 프론트엔드, Spring Boot 3.4 API 모듈, 변경 계획·롤백 지원 SSE AI 오퍼레이터 및 Docker 스택을 설계·구현했습니다.",
+        "role": "풀스택"
+      },
+      "dat-ui": {
+        "category": "UI 컴포넌트 레지스트리",
+        "summary": "60fps Motion 프리미티브, 6가지 컬러 프리셋, 실시간 데모를 제공하는 이중언어 React 컴포넌트 라이브러리 겸 shadcn CLI 레지스트리.",
+        "problem": "코드 소유권과 접근성을 유지하면서 CLI로 바로 설치할 수 있는 탄성 기반 모션 UI 컴포넌트를 제공하는 것.",
+        "scope": "이중언어(VI/EN) 문서, `/r/[name]` 레지스트리 엔드포인트, 테마·스프링 스튜디오 및 터치 최적화 프리미티브.",
+        "contribution": "Next.js 레지스트리 플랫폼, Motion 컴포넌트 모음, 실시간 프리셋 커스터마이저 및 CLI JSON 배포 라우트를 구축했습니다.",
+        "role": "디자인 및 프론트엔드"
+      },
+      "dev-path": {
+        "category": "인터랙티브 학습 스튜디오",
+        "summary": "6개 트랙, 21개 레슨과 NexOrder 실전 캡스톤을 아우르는 30주 풀스택 자기주도 학습 스튜디오 및 로드맵 트래커.",
+        "problem": "React/Next.js, Spring Boot, PostgreSQL, Docker CI/CD, AWS 학습 과정을 하나의 실습형 스튜디오로 통합하는 것.",
+        "scope": "6개 커리큘럼 트랙, 21개 레슨, 코드 탭 뷰어, 인터랙티브 다이어그램, 플래시카드, 퀴즈, 캡스톤 스튜디오 및 진도 백업.",
+        "contribution": "Next.js 16 학습 스튜디오, GSAP/Motion 인터랙션, 다이어그램·퀴즈 랩 및 학습 진도 저장 시스템을 구축했습니다.",
+        "role": "디자인 및 풀스택"
+      },
+      "aurea-eye-institute": {
+        "category": "럭셔리 에디토리얼 웹",
+        "summary": "Three.js 광학 렌즈 캔버스, GSAP 스크롤 영상, 예약 흐름을 결합한 취리히 프라이빗 안과 클리닉의 6막 웹 경험.",
+        "problem": "초정밀 수술 기술과 절제된 클리닉 감성을 시각적 부담 없이 부드러운 고프레임 스토리텔링으로 구현하는 것.",
+        "scope": "프리로더 커튼, Three.js 광학 렌즈 캔버스, 스크롤 연동 비디오, Lenis 스무스 스크롤 및 프라이빗 상담 예약 모달.",
+        "contribution": "Next.js 16 + React 19 기반 6막 스토리 섹션, Three.js 렌즈 씬, GSAP 타임라인 및 예약 플로우를 구현했습니다.",
+        "role": "크리에이티브 프론트엔드"
+      },
+      "phiro-redesign": {
+        "category": "3D CGI · 에셋 플랫폼",
+        "summary": "120,000개 에셋 가상화 라이브러리와 실시간 360° 및 3D 뷰어를 갖춘 덴마크 3D 가구 CGI·디지털 트윈 플랫폼.",
+        "problem": "12만 개 이상의 고해상도 가구 렌더링을 16ms 미만 필터링으로 탐색하면서 부드러운 360° 및 PBR 재질 검사를 지원하는 것.",
+        "scope": "가상화 에셋 카탈로그, HTML5 Canvas 360° 턴테이블 뷰어, Three.js PBR 컨피규레이터, API 샌드박스 및 디자인 토큰.",
+        "contribution": "가상화 React 미디어 그리드, 관성 기반 Canvas 360° 뷰어, Three.js 스튜디오 및 통합 디자인 시스템을 구현했습니다.",
+        "role": "프론트엔드 · 3D 웹"
+      },
+      "halstead-gr-landpage": {
+        "category": "기업 에디토리얼 · CMS",
+        "summary": "28년 연대기와 자회사 운영 현황, 통합 Content Studio CMS를 담은 취리히·보스턴 산업 지주회사 에디토리얼 웹.",
+        "problem": "약 30년의 산업 투자 역사와 자회사 포트폴리오를 재배포 없이 수정 가능한 인터랙티브 콘텐츠로 전달하는 것.",
+        "scope": "4개 챕터 모노그래프, 1998–2026 GSAP 타임라인, 자회사 운영 원장, 문의 데스크 및 `/admin` Content Studio CMS.",
+        "contribution": "Next.js 에디토리얼 페이지, GSAP 타임라인 룰러, 인터랙티브 스토리 및 JSON 기반 Content Studio CMS를 구축했습니다.",
+        "role": "풀스택"
+      },
+      "mlbb-faceit": {
+        "category": "이스포츠 토너먼트 플랫폼",
+        "summary": "실시간 5v5/1v1 대진표, 매치 센터, 파워 랭킹, 팀 프로필과 LFT 보드를 갖춘 다크 모드 MLBB 이스포츠 대회 플랫폼.",
+        "problem": "대회 참가 신청, 실시간 브래킷 추적, 체크인 카운트다운과 팀원 구인 기능을 빠른 이스포츠 UI로 통합하는 것.",
+        "scope": "토너먼트 허브, 라이브 매치 센터, 플레이오프 브래킷, 지역별 랭킹, 팀 상세 페이지 및 포지션별 LFT 필터.",
+        "contribution": "React 19 + TypeScript 기반 이스포츠 UI, 대진표 로직, 커스텀 Motion 프리미티브 및 Express 연동을 구현했습니다.",
+        "role": "프론트엔드"
+      },
       "homescope-sg": {
         "category": "부동산 포털",
         "summary": "다중 필터 지도 검색, SSR 매물 페이지, HDB 실거래 내역과 가드형 AI 어드바이저를 결합한 싱가포르 부동산 포털.",
@@ -72,46 +128,6 @@
         "scope": "URL 동기화 검색, 공간 인덱스 지도 조회, SSR 매물·거래 페이지, JWT 인증과 Redis 캐시 기반 스트리밍 AI 채팅.",
         "contribution": "Next.js 프론트엔드, Slim PHP API, MySQL 공간 검색, Redis 캐시와 스트리밍 AI 어드바이저를 설계하고 구현했습니다.",
         "role": "풀스택"
-      },
-      "nexops-control": {
-        "category": "운영 콘솔",
-        "summary": "커스텀 SVG 차트, 카나리 롤아웃 워크플로, 5,000개 노드의 HTML5 Canvas를 갖춘 B2B 실시간 운영·토폴로지 콘솔.",
-        "problem": "고밀도 텔레메트리, 낙관적 업데이트, 수천 개 노드의 토폴로지를 60fps로 매끄럽게 유지하는 것.",
-        "scope": "실시간 KPI, SVG 파이프라인·분석 차트, 2,000행 가상 테이블, 롤아웃 FSM, 카오스 시뮬레이터, 5,000노드 Canvas 맵.",
-        "contribution": "React와 strict TypeScript 아키텍처, TanStack Query 낙관적 흐름, 커스텀 SVG 시각화 및 공간 해시 Canvas 렌더러를 구현했습니다.",
-        "role": "프론트엔드 · 데이터 시각화"
-      },
-      "learn-fe-path": {
-        "category": "인터랙티브 학습 스튜디오",
-        "summary": "86개 핵심 역량, 17개 인터랙티브 랩, 37개 단위 테스트 코딩 챌린지와 오프라인 샌드박스를 갖춘 프론트엔드 시스템 설계 스튜디오.",
-        "problem": "추상적인 프론트엔드 시스템 설계 주제를 직접 실험하고 검증할 수 있는 시각적 학습 환경으로 만드는 것.",
-        "scope": "86개 이중언어 가이드, 17개 시각화 랩, 37개 자동 채점 챌린지, RADIO 설계 시나리오, 퀴즈 아레나와 브라우저 샌드박스.",
-        "contribution": "이중언어 React 스튜디오, 인터랙티브 시각화 랩, CodeMirror/Sucrase 브라우저 샌드박스와 자동 테스트 러너를 설계·구현했습니다.",
-        "role": "디자인 및 프론트엔드"
-      },
-      "richard": {
-        "category": "콘텐츠 플랫폼",
-        "summary": "스파 강좌, 동영상 학습과 제휴 프로그램을 함께 제공하는 웹사이트.",
-        "problem": "강좌 정보와 학습 흐름을 하나의 웹사이트로 연결하는 것.",
-        "scope": "강좌 소개, 수강생 계정, 동영상과 제휴 프로그램.",
-        "contribution": "",
-        "role": ""
-      },
-      "ai-shoe": {
-        "category": "전자상거래",
-        "summary": "상품 탐색과 AI 추천 도우미를 결합한 온라인 신발 쇼핑몰.",
-        "problem": "온라인 신발 카탈로그에서 적합한 상품을 찾도록 돕는 것.",
-        "scope": "쇼핑몰 화면, 상품 탐색, 쇼핑 추천 도우미.",
-        "contribution": "온라인 신발 쇼핑몰의 React 프론트엔드 개발을 담당했습니다.",
-        "role": "프론트엔드"
-      },
-      "app-marketplace": {
-        "category": "디지털 제품",
-        "summary": "앱과 게임 탐색, 구매, 다운로드와 판매자 상품 관리를 위한 마켓플레이스.",
-        "problem": "앱과 게임의 소개, 검색과 배포를 한 공간에 모으는 것.",
-        "scope": "디지털 상품 카탈로그, 검색, 리뷰와 판매자 관리.",
-        "contribution": "",
-        "role": ""
       }
     },
     "repository": "소스 코드",

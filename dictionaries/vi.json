@@ -32,28 +32,28 @@
     "skills": [
       {
         "title": "Web full-stack",
-        "tools": "Next.js · TypeScript · PHP · MySQL · Redis",
-        "project": "project-homescope-sg",
-        "evidence": "Khám phá HomeScope SG"
+        "tools": "Next.js · TypeScript · Spring Boot · PostgreSQL · Redis",
+        "project": "project-dat-commerce",
+        "evidence": "Khám phá Dat Commerce"
       },
       {
-        "title": "Giao diện thời gian thực",
-        "tools": "React · TypeScript · TanStack Query · SVG · Canvas",
-        "project": "project-nexops-control",
-        "evidence": "Khám phá NexOps Control"
+        "title": "Design system & Motion UI",
+        "tools": "Next.js · React · TypeScript · Tailwind CSS · Motion",
+        "project": "project-dat-ui",
+        "evidence": "Khám phá Dat UI"
       },
       {
-        "title": "Công cụ tương tác",
-        "tools": "React · TypeScript · Vite · CodeMirror · Vitest",
-        "project": "project-learn-fe-path",
-        "evidence": "Khám phá FE System Design"
+        "title": "Studio tương tác & 3D Web",
+        "tools": "Next.js · React · TypeScript · GSAP · Three.js",
+        "project": "project-dev-path",
+        "evidence": "Khám phá DevPath Studio"
       }
     ]
   },
   "projects": {
     "eyebrow": "DỰ ÁN TIÊU BIỂU",
     "title": "Ý tưởng thành sản phẩm.",
-    "intro": "Một số dự án về ứng dụng web full-stack, bảng điều khiển thời gian thực và công cụ học tập tương tác.",
+    "intro": "Tuyển chọn các nền tảng thương mại điện tử AI full-stack, thư viện component chuyển động, studio tự học, trải nghiệm 3D và web biên tập.",
     "featured": "Dự án nổi bật",
     "more": "Xem thêm 3 dự án",
     "details": "Khám phá dự án",
@@ -65,6 +65,62 @@
     "contribution": "Đóng góp của tôi",
     "preview": "Ảnh giao diện",
     "items": {
+      "dat-commerce": {
+        "category": "THƯƠNG MẠI ĐIỆN TỬ & AI CMS",
+        "summary": "Nền tảng thương mại điện tử đa ngành, CMS hướng schema và AI Operator có kiểm soát kết hợp Next.js 16 với Spring Boot 3.4.",
+        "problem": "Đảm bảo chỉnh sửa giao diện trực tiếp, quản lý phiên bản CMS và vận hành cửa hàng bằng AI luôn an toàn, có kế hoạch thay đổi và rollback.",
+        "scope": "Cửa hàng trực tuyến, trang quản trị, Visual Store Editor, Spring Boot modular monolith, PostgreSQL/Redis và AI Operator 20 công cụ qua SSE.",
+        "contribution": "Thiết kế giao diện Next.js 16, các module API Spring Boot 3.4, luồng AI Operator SSE kèm cơ chế change plan/rollback và hạ tầng Docker.",
+        "role": "Full-stack"
+      },
+      "dat-ui": {
+        "category": "THƯ VIỆN COMPONENT UI",
+        "summary": "Thư viện component React chuyển động song ngữ chuẩn shadcn CLI Registry với Motion 60fps, 6 bộ preset màu và bản xem trực tiếp.",
+        "problem": "Cung cấp component có chuyển động lò xo mượt mà để lập trình viên cài qua CLI mà vẫn sở hữu trọn vẹn mã nguồn sạch.",
+        "scope": "Tài liệu song ngữ VI/EN, endpoint registry `/r/[name]`, studio tùy chỉnh màu và độ đàn hồi Motion, cùng các component tối ưu thao tác chạm.",
+        "contribution": "Thiết kế và xây dựng nền tảng Next.js registry, bộ component Motion, công cụ tùy biến preset trực tiếp và API phân phối JSON cho CLI.",
+        "role": "Thiết kế & Frontend"
+      },
+      "dev-path": {
+        "category": "NỀN TẢNG HỌC TƯƠNG TÁC",
+        "summary": "Studio tự học lập trình Fullstack và theo dõi lộ trình 30 tuần gồm 6 chặng, 21 bài học cùng dự án thực chiến NexOrder từ A đến Z.",
+        "problem": "Kết nối kiến thức React/Next.js, Spring Boot, PostgreSQL, Docker CI/CD và AWS thành một lộ trình thực hành liền mạch.",
+        "scope": "6 chặng học, 21 bài học, trình xem mã nhiều tab, sơ đồ tương tác, flashcard, quiz, studio capstone và lưu tiến độ học tập.",
+        "contribution": "Xây dựng studio học tập Next.js 16, hiệu ứng GSAP/Motion, các mô-đun sơ đồ và quiz tương tác cùng hệ thống lưu trữ tiến độ.",
+        "role": "Thiết kế & Full-stack"
+      },
+      "aurea-eye-institute": {
+        "category": "WEB BIÊN TẬP CAO CẤP",
+        "summary": "Trải nghiệm web 6 hồi cho viện nhãn khoa tư nhân tại Zurich, kết hợp thấu kính Three.js, video đồng bộ cuộn GSAP và đặt lịch tư vấn.",
+        "problem": "Truyền tải độ chính xác vi phẫu và sự tĩnh tại đặc trưng thành câu chuyện cuộn trang mượt mà ở tốc độ khung hình cao.",
+        "scope": "Màn mở đầu PreloaderCurtain, canvas thấu kính Three.js, video cuộn GSAP, cuộn mượt Lenis và hộp thoại đặt lịch tư vấn riêng.",
+        "contribution": "Phát triển các phân cảnh Next.js 16 + React 19, cảnh Three.js Optical Lens, nhịp cuộn GSAP và luồng đặt hẹn tương tác.",
+        "role": "Creative Frontend"
+      },
+      "phiro-redesign": {
+        "category": "NỀN TẢNG 3D CGI & TÀI NGUYÊN",
+        "summary": "Cổng nền tảng 3D CGI nội thất Đan Mạch được thiết kế lại với thư viện ảo hóa 120.000 tài nguyên và trình xem 360° & 3D thời gian thực.",
+        "problem": "Hiển thị và lọc 120.000 bản dựng nội thất độ phân giải cao dưới 16ms cùng trình kiểm tra xoay 360° và vật liệu PBR mượt mà.",
+        "scope": "Thư viện tài nguyên ảo hóa, trình xoay 360° HTML5 Canvas, bộ cấu hình PBR Three.js, sandbox API và hệ thống token thiết kế.",
+        "contribution": "Xây dựng lưới media React ảo hóa, trình xem Canvas 360° có quán tính, studio 3D Three.js và hệ thống giao diện thống nhất.",
+        "role": "Frontend & 3D Web"
+      },
+      "halstead-gr-landpage": {
+        "category": "WEB DOANH NGHIỆP & CMS",
+        "summary": "Trang giới thiệu tập đoàn đầu tư công nghiệp dài hạn tại Zurich & Boston với dòng thời gian 28 năm và Content Studio CMS tích hợp.",
+        "problem": "Thể hiện lịch sử gần ba thập kỷ và các công ty thành viên qua trải nghiệm biên tập tương tác dễ cập nhật qua CMS.",
+        "scope": "Chuyên khảo 4 chương tương tác, thước thời gian GSAP 1998–2026, sổ cái công ty con, biểu mẫu liên hệ và trang `/admin` Content Studio.",
+        "contribution": "Xây dựng toàn bộ giao diện biên tập Next.js, thước thời gian GSAP, các chương kể chuyện tương tác và hệ thống Content Studio CMS.",
+        "role": "Full-stack"
+      },
+      "mlbb-faceit": {
+        "category": "NỀN TẢNG GIẢI ĐẤU ESPORTS",
+        "summary": "Nền tảng giải đấu Mobile Legends: Bang Bang chế độ tối với nhánh đấu 5v5/1v1 trực tiếp, trung tâm trận đấu, bảng xếp hạng và tìm đội LFT.",
+        "problem": "Gom luồng đăng ký giải, theo dõi nhánh đấu trực tiếp, đếm ngược check-in và tìm đồng đội vào một giao diện esports tốc độ cao.",
+        "scope": "Trung tâm giải đấu, phát sóng trận đấu, nhánh playoff, bảng xếp hạng khu vực, hồ sơ đội tuyển và bảng lọc LFT theo vị trí.",
+        "contribution": "Phát triển giao diện React 19 + TypeScript, logic nhánh đấu, bộ component Motion tùy biến và lớp tích hợp Express.",
+        "role": "Frontend"
+      },
       "homescope-sg": {
         "category": "CỔNG BẤT ĐỘNG SẢN",
         "summary": "Cổng thông tin bất động sản Singapore full-stack kết hợp tìm kiếm đa bộ lọc trên bản đồ, trang chi tiết SSR, dữ liệu giao dịch HDB và trợ lý AI.",
@@ -72,46 +128,6 @@
         "scope": "Bộ lọc đồng bộ URL, truy vấn không gian trên bản đồ, trang chi tiết SSR, xác thực JWT/refresh và chat AI streaming kèm bộ đệm Redis.",
         "contribution": "Thiết kế và xây dựng trọn gói giao diện Next.js, API PHP Slim, truy vấn không gian MySQL, bộ đệm Redis và trợ lý AI streaming.",
         "role": "Full-stack"
-      },
-      "nexops-control": {
-        "category": "BẢNG ĐIỀU KHIỂN VẬN HÀNH",
-        "summary": "Bảng điều khiển vận hành B2B và cấu trúc mạng thời gian thực với biểu đồ SVG tùy biến, quy trình canary rollout và bản đồ Canvas 5.000 nút.",
-        "problem": "Giữ cho dữ liệu giám sát mật độ cao, thao tác lạc quan và hàng nghìn nút mạng luôn phản hồi mượt ở 60fps.",
-        "scope": "Tổng quan KPI, sơ đồ đường ống và biểu đồ SVG, bảng ảo hóa 2.000 dòng, máy trạng thái rollout, mô phỏng lỗi và bản đồ Canvas 5.000 nút.",
-        "contribution": "Xây dựng kiến trúc React + TypeScript strict, luồng TanStack Query tối ưu, biểu đồ SVG tùy biến và bộ dựng Canvas dùng spatial hash.",
-        "role": "Frontend & Trực quan hóa"
-      },
-      "learn-fe-path": {
-        "category": "NỀN TẢNG HỌC TƯƠNG TÁC",
-        "summary": "Studio học thiết kế hệ thống Front End tương tác gồm 86 kỹ năng cốt lõi, 17 mô phỏng trực quan, 37 bài thử thách có test tự động và sandbox offline.",
-        "problem": "Biến các kiến thức thiết kế hệ thống Front End trừu tượng thành mô hình trực quan và bài thực hành chạy ngay trên trình duyệt.",
-        "scope": "86 bài học song ngữ, 17 lab mô phỏng, 37 bài code test tự động, tình huống thiết kế RADIO, Quiz Arena và sandbox chạy offline.",
-        "contribution": "Thiết kế và phát triển nền tảng React song ngữ, các mô phỏng trực quan, sandbox CodeMirror/Sucrase và hệ thống chấm bài tự động.",
-        "role": "Thiết kế & Frontend"
-      },
-      "richard": {
-        "category": "NỀN TẢNG NỘI DUNG",
-        "summary": "Website khóa học về spa, kết hợp nội dung học qua video và chương trình tiếp thị liên kết.",
-        "problem": "Tập hợp thông tin khóa học và luồng tham gia học trên cùng một website.",
-        "scope": "Giới thiệu khóa học, tài khoản học viên, video và chương trình liên kết.",
-        "contribution": "",
-        "role": ""
-      },
-      "ai-shoe": {
-        "category": "THƯƠNG MẠI ĐIỆN TỬ",
-        "summary": "Cửa hàng giày trực tuyến kết hợp trải nghiệm mua sắm và trợ lý gợi ý sản phẩm bằng AI.",
-        "problem": "Giúp người mua tìm sản phẩm phù hợp trong danh mục giày trực tuyến.",
-        "scope": "Giao diện cửa hàng, khám phá sản phẩm và trợ lý gợi ý theo nhu cầu mua sắm.",
-        "contribution": "Phụ trách phát triển giao diện Frontend bằng React cho cửa hàng giày trực tuyến.",
-        "role": "Frontend"
-      },
-      "app-marketplace": {
-        "category": "SẢN PHẨM SỐ",
-        "summary": "Nền tảng khám phá ứng dụng và trò chơi, với luồng mua, tải xuống và quản lý sản phẩm của người bán.",
-        "problem": "Tạo không gian chung để giới thiệu, tìm kiếm và phân phối ứng dụng hoặc trò chơi.",
-        "scope": "Danh mục sản phẩm số, tìm kiếm, đánh giá và khu vực quản lý của người bán.",
-        "contribution": "",
-        "role": ""
       }
     },
     "repository": "Xem mã nguồn",

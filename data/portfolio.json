@@ -14,11 +14,137 @@
   },
   "projects": [
     {
+      "id": "dat-commerce",
+      "title": "Dat Commerce",
+      "image": "/dat-commerce.png",
+      "imageWidth": 1024,
+      "imageHeight": 640,
+      "technologies": [
+        "Next.js 16",
+        "TypeScript",
+        "Spring Boot",
+        "Java 21",
+        "PostgreSQL",
+        "Redis"
+      ],
+      "featured": true,
+      "website": "https://dat-commerce.vercel.app",
+      "repository": "https://github.com/LangPhan/dat-commerce"
+    },
+    {
+      "id": "dat-ui",
+      "title": "Dat UI",
+      "image": "/dat-ui.png",
+      "imageWidth": 1024,
+      "imageHeight": 640,
+      "technologies": [
+        "Next.js",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS",
+        "Motion",
+        "shadcn Registry"
+      ],
+      "featured": true,
+      "website": "https://dat-ui.vercel.app",
+      "repository": "https://github.com/LangPhan/dat-ui"
+    },
+    {
+      "id": "dev-path",
+      "title": "DevPath Studio",
+      "image": "/dev-path.png",
+      "imageWidth": 1024,
+      "imageHeight": 640,
+      "technologies": [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS",
+        "GSAP",
+        "Motion"
+      ],
+      "featured": true,
+      "website": "https://dev-path-pied.vercel.app",
+      "repository": "https://github.com/LangPhan/dev-path"
+    },
+    {
+      "id": "aurea-eye-institute",
+      "title": "Aurea Eye Institute",
+      "image": "/aurea-eye-institute.png",
+      "imageWidth": 1024,
+      "imageHeight": 640,
+      "technologies": [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Three.js",
+        "GSAP",
+        "Lenis"
+      ],
+      "featured": true,
+      "website": "https://aurea-eye-institute.vercel.app",
+      "repository": "https://github.com/LangPhan/aurea-eye-institute"
+    },
+    {
+      "id": "phiro-redesign",
+      "title": "Phiro",
+      "image": "/phiro-redesign.png",
+      "imageWidth": 1024,
+      "imageHeight": 640,
+      "technologies": [
+        "Next.js",
+        "React 19",
+        "TypeScript",
+        "Three.js",
+        "HTML5 Canvas",
+        "Tailwind CSS"
+      ],
+      "featured": true,
+      "website": "https://phiro-redesign.vercel.app",
+      "repository": "https://github.com/LangPhan/phiro-redesign"
+    },
+    {
+      "id": "halstead-gr-landpage",
+      "title": "Halstead Group",
+      "image": "/halstead-gr-landpage.png",
+      "imageWidth": 1024,
+      "imageHeight": 640,
+      "technologies": [
+        "Next.js",
+        "React 19",
+        "TypeScript",
+        "GSAP",
+        "Motion",
+        "Radix UI"
+      ],
+      "featured": false,
+      "website": "https://halstead-gr-landpage.vercel.app",
+      "repository": "https://github.com/LangPhan/halstead-gr-landpage"
+    },
+    {
+      "id": "mlbb-faceit",
+      "title": "Head to Glory",
+      "image": "/mlbb-faceit.png",
+      "imageWidth": 1024,
+      "imageHeight": 640,
+      "technologies": [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Motion",
+        "Express"
+      ],
+      "featured": false,
+      "website": "https://headtogloryfaceit.vercel.app",
+      "repository": "https://github.com/LangPhan/MLBB-FaceIT"
+    },
+    {
       "id": "homescope-sg",
       "title": "HomeScope SG",
       "image": "/homescope-sg.png",
-      "imageWidth": 1440,
-      "imageHeight": 900,
+      "imageWidth": 1024,
+      "imageHeight": 640,
       "technologies": [
         "Next.js",
         "TypeScript",
@@ -27,89 +153,9 @@
         "MySQL",
         "Redis"
       ],
-      "featured": true,
+      "featured": false,
       "website": "https://homescope-sg.vercel.app",
       "repository": "https://github.com/LangPhan/homescope-sg"
-    },
-    {
-      "id": "nexops-control",
-      "title": "NexOps Control",
-      "image": "/nexops-control.png",
-      "imageWidth": 1440,
-      "imageHeight": 900,
-      "technologies": [
-        "React 18",
-        "TypeScript",
-        "TanStack Query",
-        "Vite",
-        "SVG",
-        "HTML5 Canvas"
-      ],
-      "featured": true,
-      "website": "https://nexops-control.vercel.app",
-      "repository": "https://github.com/LangPhan/nexops-control"
-    },
-    {
-      "id": "learn-fe-path",
-      "title": "FE System Design",
-      "image": "/learn-fe-path.png",
-      "imageWidth": 1440,
-      "imageHeight": 900,
-      "technologies": [
-        "React 19",
-        "TypeScript",
-        "Vite",
-        "Tailwind CSS",
-        "CodeMirror",
-        "Vitest"
-      ],
-      "featured": true,
-      "website": "https://learn-fe-path.vercel.app",
-      "repository": "https://github.com/LangPhan/learn-fe-path"
-    },
-    {
-      "id": "richard",
-      "title": "Richard Tran Copywriter",
-      "image": "/richard.png",
-      "imageWidth": 1414,
-      "imageHeight": 905,
-      "technologies": [
-        "WordPress"
-      ],
-      "featured": false
-    },
-    {
-      "id": "ai-shoe",
-      "title": "AI E-shoes Shop",
-      "image": "/shoeAI.png",
-      "imageWidth": 1806,
-      "imageHeight": 882,
-      "technologies": [
-        "React",
-        "Tailwind CSS",
-        "shadcn/ui",
-        "TanStack Query",
-        "Zustand",
-        "React Router"
-      ],
-      "featured": false,
-      "repository": "https://github.com/LangPhan/shoestoreFE",
-      "video": "https://youtu.be/-g7RMQeTOeA"
-    },
-    {
-      "id": "app-marketplace",
-      "title": "App & Game Marketplace",
-      "image": "/appstore.png",
-      "imageWidth": 1872,
-      "imageHeight": 943,
-      "technologies": [
-        "PHP",
-        "MySQL",
-        "HTML",
-        "CSS",
-        "Bootstrap"
-      ],
-      "featured": false
     }
   ],
   "deskCopy": {

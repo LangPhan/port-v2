@@ -45,20 +45,28 @@ for (const [route, tag] of Object.entries(locales)) {
       200,
     );
     for (const url of [
+      "https://github.com/LangPhan/dat-commerce",
+      "https://dat-commerce.vercel.app",
+      "https://github.com/LangPhan/dat-ui",
+      "https://dat-ui.vercel.app",
+      "https://github.com/LangPhan/dev-path",
+      "https://dev-path-pied.vercel.app",
+      "https://github.com/LangPhan/aurea-eye-institute",
+      "https://aurea-eye-institute.vercel.app",
+      "https://github.com/LangPhan/phiro-redesign",
+      "https://phiro-redesign.vercel.app",
+      "https://github.com/LangPhan/halstead-gr-landpage",
+      "https://halstead-gr-landpage.vercel.app",
+      "https://github.com/LangPhan/MLBB-FaceIT",
+      "https://headtogloryfaceit.vercel.app",
       "https://github.com/LangPhan/homescope-sg",
       "https://homescope-sg.vercel.app",
-      "https://github.com/LangPhan/nexops-control",
-      "https://nexops-control.vercel.app",
-      "https://github.com/LangPhan/learn-fe-path",
-      "https://learn-fe-path.vercel.app",
-      "https://github.com/LangPhan/shoestoreFE",
-      "https://youtu.be/-g7RMQeTOeA",
     ])
       assert.ok(html.includes(`href="${url}"`), url);
     assert.equal(
       (html.match(/<article\b/g) ?? []).length,
-      6,
-      "all six projects remain available",
+      8,
+      "all eight projects remain available",
     );
     assert.equal(
       (html.match(/<details\b/g) ?? []).length,
@@ -67,13 +75,13 @@ for (const [route, tag] of Object.entries(locales)) {
     );
     assert.equal(
       (html.match(/data-spread="/g) ?? []).length,
-      7,
-      "seven complete chapters",
+      9,
+      "nine complete chapters",
     );
     assert.equal(
       (html.match(/data-paper="/g) ?? []).length,
-      14,
-      "fourteen readable HTML pages",
+      18,
+      "eighteen readable HTML pages",
     );
     assert.match(html, /data-camera="intro"/);
     assert.match(html, /id="book-contents"/);

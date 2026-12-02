@@ -201,7 +201,7 @@ export function makePortfolioPages(
               {project.title}
               <span className="orange-period">.</span>
             </h2>
-            <figure className={`project-print print-${project.id}`}>
+            <figure className={`project-print print-${project.id}${index % 2 === 1 ? " print-alt" : ""}`}>
               <Image
                 src={project.image}
                 alt={`${d.projects.preview}: ${project.title}`}

@@ -32,28 +32,28 @@
     "skills": [
       {
         "title": "フルスタックWeb",
-        "tools": "Next.js · TypeScript · PHP · MySQL · Redis",
-        "project": "project-homescope-sg",
-        "evidence": "HomeScope SGを見る"
+        "tools": "Next.js · TypeScript · Spring Boot · PostgreSQL · Redis",
+        "project": "project-dat-commerce",
+        "evidence": "Dat Commerceを見る"
       },
       {
-        "title": "リアルタイムUIとCanvas",
-        "tools": "React · TypeScript · TanStack Query · SVG · Canvas",
-        "project": "project-nexops-control",
-        "evidence": "NexOps Controlを見る"
+        "title": "デザインシステムとMotion UI",
+        "tools": "Next.js · React · TypeScript · Tailwind CSS · Motion",
+        "project": "project-dat-ui",
+        "evidence": "Dat UIを見る"
       },
       {
-        "title": "インタラクティブ学習ツール",
-        "tools": "React · TypeScript · Vite · CodeMirror · Vitest",
-        "project": "project-learn-fe-path",
-        "evidence": "FE System Designを見る"
+        "title": "インタラクティブ学習と3D",
+        "tools": "Next.js · React · TypeScript · GSAP · Three.js",
+        "project": "project-dev-path",
+        "evidence": "DevPath Studioを見る"
       }
     ]
   },
   "projects": {
     "eyebrow": "主な制作事例",
     "title": "アイデアを形に。",
-    "intro": "フルスタックWebアプリ、リアルタイム運用コンソール、インタラクティブ学習ツールの制作事例です。",
+    "intro": "フルスタックAIコマース基盤、アニメーションUIレジストリ、インタラクティブ学習スタジオ、3DおよびエディトリアルWebの制作事例です。",
     "featured": "主な制作事例",
     "more": "ほかの3件を見る",
     "details": "プロジェクトの詳細",
@@ -65,6 +65,62 @@
     "contribution": "担当したこと",
     "preview": "インターフェース画像",
     "items": {
+      "dat-commerce": {
+        "category": "AIコマース・CMS",
+        "summary": "Next.js 16とSpring Boot 3.4を統合したAIネイティブなマルチカテゴリEC・スキーマ駆動CMS・制御型AIオペレーター基盤。",
+        "problem": "ストアフロントのライブ編集、バージョン管理CMS、AIによる店舗操作を安全かつ検証・ロールバック可能に保つこと。",
+        "scope": "ストアフロント、管理画面、ビジュアルエディター、Spring Bootモノリス、PostgreSQL/Redis、20ツール対応SSE AIオペレーター。",
+        "contribution": "Next.js 16フロントエンド、Spring Boot 3.4 API、変更計画とロールバックを備えたSSE AIオペレーター、Docker構成を設計・実装。",
+        "role": "フルスタック"
+      },
+      "dat-ui": {
+        "category": "UIコンポーネントレジストリ",
+        "summary": "60fpsのMotionプリミティブ、6つのカラープリセット、ライブデモを備えたバイリンガルReact UIライブラリ兼shadcn CLIレジストリ。",
+        "problem": "コードの所有権やアクセシビリティを損なわずにCLIで導入できるスプリングアニメーションUIコンポーネントを提供すること。",
+        "scope": "バイリンガル(VI/EN)ドキュメント、`/r/[name]`レジストリAPI、テーマ＆スプリングスタジオ、タッチ操作向けジェスチャーUI。",
+        "contribution": "Next.jsレジストリ基盤、Motionコンポーネント群、ライブプリセットカスタマイザー、CLI配布用JSONルートを設計・実装。",
+        "role": "デザイン・フロントエンド"
+      },
+      "dev-path": {
+        "category": "学習スタジオ",
+        "summary": "6トラック・21レッスン・実戦プロジェクトNexOrderを網羅した、30週間フルスタック学習スタジオ兼ロードマップ管理アプリ。",
+        "problem": "React/Next.js、Spring Boot、PostgreSQL、Docker CI/CD、AWSを一つの実践的な学習フローに統合すること。",
+        "scope": "6つの学習トラック、21レッスン、コード比較タブ、図解、フラッシュカード、クイズ、キャップストーン演習、進捗バックアップ。",
+        "contribution": "Next.js 16学習スタジオ、GSAP/Motion演出、インタラクティブ図解・クイズラボ、学習進捗の永続化機能を構築。",
+        "role": "デザイン・フルスタック"
+      },
+      "aurea-eye-institute": {
+        "category": "ラグジュアリーWeb体験",
+        "summary": "チューリッヒの私立眼科クリニック向けにThree.js光学レンズ、GSAPスクロール動画、予約導線を組み合わせた6幕構成Webサイト。",
+        "problem": "サブミクロン単位の医療精度と静謐な空間美を、視覚的な煩雑さなく滑らかなストーリーテリングへ落とし込むこと。",
+        "scope": "プリローダー幕、Three.js光学レンズキャンバス、スクロール連動動画、Lenisスムーススクロール、プライベート相談予約モーダル。",
+        "contribution": "Next.js 16とReact 19による6幕の演出、Three.jsレンズシーン、GSAPタイムライン、予約フローを実装。",
+        "role": "クリエイティブフロントエンド"
+      },
+      "phiro-redesign": {
+        "category": "3D CGI・アセット基盤",
+        "summary": "12万点の仮想化メディアライブラリとリアルタイム360°・3Dビューアーを備えたデンマーク家具CGI＆デジタルツイン基盤。",
+        "problem": "12万点の高解像度家具レンダリングを16ms未満で絞り込みつつ、滑らかな360°回転とPBR素材確認を両立すること。",
+        "scope": "仮想化アセットカタログ、HTML5 Canvas 360°ターンテーブル、Three.js PBRコンフィギュレーター、APIサンドボックス、トークン体系。",
+        "contribution": "仮想化Reactメディアグリッド、慣性付きCanvas 360°ビューアー、Three.jsスタジオ、統一デザインシステムを実装。",
+        "role": "フロントエンド・3D Web"
+      },
+      "halstead-gr-landpage": {
+        "category": "企業サイト・CMS",
+        "summary": "28年の歩みと事業会社ポートフォリオをインタラクティブな物語と統合Content Studio CMSで伝える産業持株会社サイト。",
+        "problem": "約30年にわたる産業投資の実績と傘下企業群を、再デプロイなしで更新できる体験として表現すること。",
+        "scope": "4章のインタラクティブ解説、1998–2026年GSAP年表、事業会社台帳、問い合わせ窓口、`/admin` Content Studio CMS。",
+        "contribution": "Next.jsエディトリアルページ、GSAP年表ルーラー、ストーリー章立てUI、JSONベースのContent Studio CMSを構築。",
+        "role": "フルスタック"
+      },
+      "mlbb-faceit": {
+        "category": "eスポーツ大会基盤",
+        "summary": "5v5/1v1ライブブラケット、マッチセンター、パワーランキング、チームページ、LFT募集を備えたMLBB対戦プラットフォーム。",
+        "problem": "大会エントリー、リアルタイムのトーナメント表、チェックイン管理、メンバー募集を高速なダークUIに統合すること。",
+        "scope": "大会ハブ、ライブ配信マッチセンター、プレイオフ表、地域別ランキング、チーム詳細、ロール別LFTフィルター。",
+        "contribution": "React 19 + TypeScriptによる競技UI、トーナメント進行ロジック、カスタムMotionコンポーネント、Express連携を実装。",
+        "role": "フロントエンド"
+      },
       "homescope-sg": {
         "category": "不動産ポータル",
         "summary": "多条件の地図検索、SSR物件ページ、HDB取引履歴、ガード付きAIアドバイザーを備えたシンガポール不動産ポータル。",
@@ -72,46 +128,6 @@
         "scope": "URL連動検索、空間インデックス地図検索、SSR物件・取引履歴ページ、JWT認証、Redisキャッシュ付きAIチャット。",
         "contribution": "Next.jsフロントエンド、Slim PHP API、MySQL空間検索、Redisキャッシュ、ストリーミングAIアドバイザーを設計・実装。",
         "role": "フルスタック"
-      },
-      "nexops-control": {
-        "category": "運用コンソール",
-        "summary": "カスタムSVGチャート、カナリアロールアウト制御、5,000ノードのHTML5 Canvasを備えたB2Bリアルタイム運用コンソール。",
-        "problem": "高密度テレメトリ、楽観的更新、数千ノードのトポロジー描画を60fpsで快適に保つこと。",
-        "scope": "KPI概要、SVGパイプラインと分析チャート、2,000行仮想テーブル、ロールアウトFSM、カオス検証、5,000ノードCanvasマップ。",
-        "contribution": "Reactと厳格なTypeScript設計、TanStack Queryの楽観的更新、カスタムSVG可視化、空間ハッシュCanvas描画を実装。",
-        "role": "フロントエンド・可視化"
-      },
-      "learn-fe-path": {
-        "category": "インタラクティブ学習",
-        "summary": "86のコアスキル、17の視覚ラボ、37のテスト付きコーディング課題、オフラインサンドボックスを備えたFEシステム設計スタジオ。",
-        "problem": "抽象的なフロントエンド設計の知識を、手を動かして理解できる視覚ラボと実践課題に落とし込むこと。",
-        "scope": "86のバイリンガル解説、17のインタラクティブラボ、37の自動テスト課題、RADIO設計演習、クイズ、ブラウザ内サンドボックス。",
-        "contribution": "バイリンガルReactスタジオ、視覚シミュレーター、CodeMirror/Sucraseのオフラインサンドボックスと自動採点を設計・実装。",
-        "role": "デザイン・フロントエンド"
-      },
-      "richard": {
-        "category": "コンテンツプラットフォーム",
-        "summary": "スパ関連の講座、動画学習、アフィリエイトプログラムをまとめたWebサイト。",
-        "problem": "講座情報と学習への導線を一つのサイトにまとめること。",
-        "scope": "講座紹介、受講者アカウント、動画、アフィリエイトプログラム。",
-        "contribution": "",
-        "role": ""
-      },
-      "ai-shoe": {
-        "category": "ECサイト",
-        "summary": "商品探しとAIによる商品提案アシスタントを組み合わせたオンラインシューズストア。",
-        "problem": "オンラインのシューズカタログから適した商品を探しやすくすること。",
-        "scope": "ストア画面、商品検索、買い物を支援する提案アシスタント。",
-        "contribution": "オンラインシューズストアのReactフロントエンドを担当。",
-        "role": "フロントエンド"
-      },
-      "app-marketplace": {
-        "category": "デジタル製品",
-        "summary": "アプリやゲームの検索、購入、ダウンロードと出品者の商品管理を行うマーケットプレイス。",
-        "problem": "アプリやゲームを紹介・検索・配信する場所をまとめること。",
-        "scope": "デジタル商品カタログ、検索、レビュー、出品者管理。",
-        "contribution": "",
-        "role": ""
       }
     },
     "repository": "ソースコード",

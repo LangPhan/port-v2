@@ -1286,7 +1286,7 @@ html[lang="vi"] .paper-content h3 {
   object-fit: cover;
   object-position: top;
 }
-.print-nexops-control {
+.project-print.print-alt {
   transform: rotate(3deg);
 }
 .project-print figcaption {

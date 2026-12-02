@@ -32,28 +32,28 @@
     "skills": [
       {
         "title": "Full-stack web",
-        "tools": "Next.js · TypeScript · PHP · MySQL · Redis",
-        "project": "project-homescope-sg",
-        "evidence": "Explore HomeScope SG"
+        "tools": "Next.js · TypeScript · Spring Boot · PostgreSQL · Redis",
+        "project": "project-dat-commerce",
+        "evidence": "Explore Dat Commerce"
       },
       {
-        "title": "Real-time UI & Canvas",
-        "tools": "React · TypeScript · TanStack Query · SVG · Canvas",
-        "project": "project-nexops-control",
-        "evidence": "Explore NexOps Control"
+        "title": "Design systems & Motion UI",
+        "tools": "Next.js · React · TypeScript · Tailwind CSS · Motion",
+        "project": "project-dat-ui",
+        "evidence": "Explore Dat UI"
       },
       {
-        "title": "Interactive tooling",
-        "tools": "React · TypeScript · Vite · CodeMirror · Vitest",
-        "project": "project-learn-fe-path",
-        "evidence": "Explore FE System Design"
+        "title": "Interactive studios & 3D",
+        "tools": "Next.js · React · TypeScript · GSAP · Three.js",
+        "project": "project-dev-path",
+        "evidence": "Explore DevPath Studio"
       }
     ]
   },
   "projects": {
     "eyebrow": "SELECTED WORK",
     "title": "Ideas into products.",
-    "intro": "A selection of full-stack web applications, real-time operations consoles, and interactive learning tools.",
+    "intro": "A selection of full-stack AI commerce platforms, animated UI registries, interactive learning studios, 3D showcases, and editorial web apps.",
     "featured": "Featured projects",
     "more": "View 3 more projects",
     "details": "Explore project",
@@ -65,6 +65,62 @@
     "contribution": "My contribution",
     "preview": "Interface preview",
     "items": {
+      "dat-commerce": {
+        "category": "AI E-COMMERCE & CMS",
+        "summary": "An AI-native multi-category e-commerce, schema-driven CMS, and controlled AI operator platform uniting Next.js 16 and Spring Boot 3.4.",
+        "problem": "Keep live storefront editing, versioned CMS schemas, and multi-tool AI store operations safe, auditable, and reversible.",
+        "scope": "Storefront, admin workspace, visual store editor, Spring Boot modular monolith, PostgreSQL/Redis, and 20-tool SSE AI operator.",
+        "contribution": "Architected the Next.js 16 frontend, Spring Boot 3.4 API modules, SSE AI operator with change plans and rollback, and Docker stack.",
+        "role": "Full-stack"
+      },
+      "dat-ui": {
+        "category": "UI COMPONENT REGISTRY",
+        "summary": "A bilingual animated React component library and shadcn CLI registry featuring 60fps Motion primitives, 6 color presets, and live demos.",
+        "problem": "Deliver spring-physics UI components developers can copy via CLI without sacrificing clean code ownership or accessibility.",
+        "scope": "Bilingual VI/EN docs, shadcn `/r/[name]` registry endpoints, interactive theme & spring studio, and gesture-ready primitives.",
+        "contribution": "Designed and built the Next.js registry platform, Motion component suite, live preset customizer, and CLI JSON distribution routes.",
+        "role": "Design & Frontend"
+      },
+      "dev-path": {
+        "category": "LEARNING STUDIO",
+        "summary": "An interactive full-stack learning studio and 30-week roadmap tracker spanning 6 tracks, 21 lessons, and an end-to-end NexOrder capstone.",
+        "problem": "Bridge React/Next.js frontend, Spring Boot, PostgreSQL, Docker CI/CD, and AWS into one structured, hands-on study flow.",
+        "scope": "6 curriculum tracks, 21 lessons, interactive code tabs, diagrams, flashcards, quizzes, capstone studio, and progress backup.",
+        "contribution": "Built the Next.js 16 learning studio, GSAP/Motion choreography, interactive diagram & quiz labs, and study progress persistence.",
+        "role": "Design & Full-stack"
+      },
+      "aurea-eye-institute": {
+        "category": "LUXURY EDITORIAL WEB",
+        "summary": "A six-act luxury web experience for a Zurich private ophthalmology institute combining Three.js optics, GSAP scroll videos, and booking.",
+        "problem": "Translate surgical sub-micron precision and clinical calm into a seamless, high-frame-rate narrative without visual clutter.",
+        "scope": "Preloader curtain, Three.js optical lens canvas, scroll-scrubbed videos, Lenis smooth scrolling, and private consultation modal.",
+        "contribution": "Built the Next.js 16 + React 19 interactive storytelling sections, Three.js lens shader scene, GSAP timeline, and booking flow.",
+        "role": "Creative Frontend"
+      },
+      "phiro-redesign": {
+        "category": "3D CGI & ASSET PLATFORM",
+        "summary": "A redesigned Danish 3D furniture CGI and digital twin portal featuring a 120,000-asset virtualized library and real-time 360° & 3D viewers.",
+        "problem": "Browse 120,000 high-resolution furniture renders with sub-16ms filtering alongside smooth 360° and PBR material inspection.",
+        "scope": "Virtualized asset catalog, HTML5 Canvas 360° turntable viewer, Three.js PBR configurator, API contract sandbox, and design tokens.",
+        "contribution": "Engineered the virtualized React media grid, inertial Canvas 360° viewer, Three.js product studio, and unified design system.",
+        "role": "Frontend & 3D Web"
+      },
+      "halstead-gr-landpage": {
+        "category": "CORPORATE EDITORIAL & CMS",
+        "summary": "An editorial corporate site for a Zurich & Boston industrial holding company with a 28-year timeline and integrated Content Studio CMS.",
+        "problem": "Present decades of industrial holdings and autonomous subsidiaries through tactile storytelling editable without deploys.",
+        "scope": "Four-chapter monograph, 1998–2026 GSAP timeline, subsidiary operating ledger, inquiry desk, and `/admin` Content Studio CMS.",
+        "contribution": "Built the Next.js editorial pages, GSAP timeline ruler, interactive story chapters, and JSON-backed Content Studio CMS.",
+        "role": "Full-stack"
+      },
+      "mlbb-faceit": {
+        "category": "ESPORTS TOURNAMENT PLATFORM",
+        "summary": "A dark-mode competitive MLBB tournament platform with live 5v5/1v1 brackets, match center, power rankings, team profiles, and LFT board.",
+        "problem": "Unite tournament discovery, live bracket tracking, check-in countdowns, and squad recruitment inside a fast esports interface.",
+        "scope": "Tournament hub, live broadcast match center, playoff brackets, regional power rankings, team detail pages, and LFT role filter.",
+        "contribution": "Built the React 19 + TypeScript esports UI, tournament bracket logic, custom Motion primitives, and Express integration.",
+        "role": "Frontend"
+      },
       "homescope-sg": {
         "category": "PROPERTY PORTAL",
         "summary": "A full-stack Singapore property portal combining multi-filter map search, SSR listing pages, HDB resale history, and a guarded AI advisor.",
@@ -72,46 +128,6 @@
         "scope": "URL-synced search, spatial map queries, SSR listing & resale pages, JWT/refresh auth, and streaming AI chat with Redis caching.",
         "contribution": "Architected and built the Next.js frontend, Slim PHP REST API, MySQL spatial search, Redis caching, and streaming AI advisor.",
         "role": "Full-stack"
-      },
-      "nexops-control": {
-        "category": "OPERATIONS CONSOLE",
-        "summary": "A B2B real-time operations and mesh topology console featuring custom SVG charts, canary rollout workflows, and a 5,000-node HTML5 Canvas.",
-        "problem": "Keep high-density telemetry, optimistic mutations, and thousands of live topology nodes responsive at 60fps.",
-        "scope": "Real-time KPI overview, SVG pipeline & analytics charts, 2,000-row virtual table, rollout FSM, chaos simulator, and 5,000-node Canvas map.",
-        "contribution": "Built the React + strict TypeScript architecture, TanStack Query optimistic flows, custom SVG visualizations, and spatial-hashed Canvas renderer.",
-        "role": "Frontend & Data Viz"
-      },
-      "learn-fe-path": {
-        "category": "LEARNING STUDIO",
-        "summary": "An interactive Front End System Design studio with 86 core skills, 17 visual labs, 37 unit-tested coding challenges, and an offline code sandbox.",
-        "problem": "Turn abstract front-end system design topics into hands-on mental models, interactive simulations, and runnable exercises.",
-        "scope": "86 bilingual skill guides, 17 interactive labs, 37 automated coding challenges, RADIO design scenarios, Quiz Arena, and browser sandbox.",
-        "contribution": "Designed and built the bilingual React studio, interactive visualizers, in-browser Sucrase/CodeMirror sandbox, and automated test runner.",
-        "role": "Design & Frontend"
-      },
-      "richard": {
-        "category": "CONTENT PLATFORM",
-        "summary": "A spa course website bringing together video learning and an affiliate programme.",
-        "problem": "Bring course information and the learning journey together on one website.",
-        "scope": "Course discovery, student accounts, videos and an affiliate programme.",
-        "contribution": "",
-        "role": ""
-      },
-      "ai-shoe": {
-        "category": "E-COMMERCE",
-        "summary": "An online shoe store combining product discovery with an AI-powered recommendation assistant.",
-        "problem": "Help shoppers find suitable products in an online shoe catalogue.",
-        "scope": "Storefront, product discovery and an assistant for shopping recommendations.",
-        "contribution": "Responsible for the React frontend of the online shoe store.",
-        "role": "Frontend"
-      },
-      "app-marketplace": {
-        "category": "DIGITAL PRODUCTS",
-        "summary": "An app and game marketplace with discovery, purchasing, downloads and seller product management.",
-        "problem": "Bring discovery and distribution of applications and games into one space.",
-        "scope": "Digital product catalogue, search, reviews and seller management.",
-        "contribution": "",
-        "role": ""
       }
     },
     "repository": "View source",
