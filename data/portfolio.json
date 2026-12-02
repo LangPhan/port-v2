@@ -122,24 +122,6 @@
       "repository": "https://github.com/LangPhan/halstead-gr-landpage"
     },
     {
-      "id": "mlbb-faceit",
-      "title": "Head to Glory",
-      "image": "/mlbb-faceit.png",
-      "imageWidth": 1024,
-      "imageHeight": 640,
-      "technologies": [
-        "React 19",
-        "TypeScript",
-        "Vite",
-        "Tailwind CSS",
-        "Motion",
-        "Express"
-      ],
-      "featured": false,
-      "website": "https://headtogloryfaceit.vercel.app",
-      "repository": "https://github.com/LangPhan/MLBB-FaceIT"
-    },
-    {
       "id": "homescope-sg",
       "title": "HomeScope SG",
       "image": "/homescope-sg.png",

@@ -5,7 +5,6 @@ import devPath from "../../../../public/dev-path.png";
 import aureaEyeInstitute from "../../../../public/aurea-eye-institute.png";
 import phiroRedesign from "../../../../public/phiro-redesign.png";
 import halsteadGrLandpage from "../../../../public/halstead-gr-landpage.png";
-import mlbbFaceit from "../../../../public/mlbb-faceit.png";
 import homescopeSg from "../../../../public/homescope-sg.png";
 
 export type ProjectId =
@@ -15,7 +14,6 @@ export type ProjectId =
   | "aurea-eye-institute"
   | "phiro-redesign"
   | "halstead-gr-landpage"
-  | "mlbb-faceit"
   | "homescope-sg";
 export type PortfolioProject = {
   id: ProjectId;
@@ -118,21 +116,6 @@ export const projects: readonly PortfolioProject[] = [
     ],
     website: "https://halstead-gr-landpage.vercel.app",
     repository: "https://github.com/LangPhan/halstead-gr-landpage",
-  },
-  {
-    id: "mlbb-faceit",
-    title: "Head to Glory",
-    image: mlbbFaceit,
-    technologies: [
-      "React 19",
-      "TypeScript",
-      "Vite",
-      "Tailwind CSS",
-      "Motion",
-      "Express",
-    ],
-    website: "https://headtogloryfaceit.vercel.app",
-    repository: "https://github.com/LangPhan/MLBB-FaceIT",
   },
   {
     id: "homescope-sg",

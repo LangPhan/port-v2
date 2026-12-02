@@ -55,7 +55,7 @@
     "title": "Ideas into products.",
     "intro": "A selection of full-stack AI commerce platforms, animated UI registries, interactive learning studios, 3D showcases, and editorial web apps.",
     "featured": "Featured projects",
-    "more": "View 3 more projects",
+    "more": "View 2 more projects",
     "details": "Explore project",
     "visit": "Visit website",
     "external": "opens in a new tab",
@@ -112,14 +112,6 @@
         "scope": "Four-chapter monograph, 1998–2026 GSAP timeline, subsidiary operating ledger, inquiry desk, and `/admin` Content Studio CMS.",
         "contribution": "Built the Next.js editorial pages, GSAP timeline ruler, interactive story chapters, and JSON-backed Content Studio CMS.",
         "role": "Full-stack"
-      },
-      "mlbb-faceit": {
-        "category": "ESPORTS TOURNAMENT PLATFORM",
-        "summary": "A dark-mode competitive MLBB tournament platform with live 5v5/1v1 brackets, match center, power rankings, team profiles, and LFT board.",
-        "problem": "Unite tournament discovery, live bracket tracking, check-in countdowns, and squad recruitment inside a fast esports interface.",
-        "scope": "Tournament hub, live broadcast match center, playoff brackets, regional power rankings, team detail pages, and LFT role filter.",
-        "contribution": "Built the React 19 + TypeScript esports UI, tournament bracket logic, custom Motion primitives, and Express integration.",
-        "role": "Frontend"
       },
       "homescope-sg": {
         "category": "PROPERTY PORTAL",

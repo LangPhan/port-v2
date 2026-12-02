@@ -57,21 +57,14 @@ for (const [route, tag] of Object.entries(locales)) {
       "https://phiro-redesign.vercel.app",
       "https://github.com/LangPhan/halstead-gr-landpage",
       "https://halstead-gr-landpage.vercel.app",
-      "https://github.com/LangPhan/MLBB-FaceIT",
-      "https://headtogloryfaceit.vercel.app",
       "https://github.com/LangPhan/homescope-sg",
       "https://homescope-sg.vercel.app",
     ])
       assert.ok(html.includes(`href="${url}"`), url);
     assert.equal(
       (html.match(/<article\b/g) ?? []).length,
-      8,
-      "all eight projects remain available",
-    );
-    assert.equal(
-      (html.match(/<details\b/g) ?? []).length,
-      3,
-      "all additional project details are available",
+      7,
+      "all seven projects remain available",
     );
     assert.equal(
       (html.match(/data-spread="/g) ?? []).length,

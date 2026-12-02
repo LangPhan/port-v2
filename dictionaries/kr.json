@@ -55,7 +55,7 @@
     "title": "아이디어를 제품으로.",
     "intro": "풀스택 AI 커머스 플랫폼, 모션 UI 레지스트리, 인터랙티브 학습 스튜디오, 3D 및 에디토리얼 웹 프로젝트를 소개합니다.",
     "featured": "주요 프로젝트",
-    "more": "프로젝트 3개 더 보기",
+    "more": "프로젝트 2개 더 보기",
     "details": "프로젝트 자세히 보기",
     "visit": "웹사이트 방문",
     "external": "새 탭에서 열립니다",
@@ -112,14 +112,6 @@
         "scope": "4개 챕터 모노그래프, 1998–2026 GSAP 타임라인, 자회사 운영 원장, 문의 데스크 및 `/admin` Content Studio CMS.",
         "contribution": "Next.js 에디토리얼 페이지, GSAP 타임라인 룰러, 인터랙티브 스토리 및 JSON 기반 Content Studio CMS를 구축했습니다.",
         "role": "풀스택"
-      },
-      "mlbb-faceit": {
-        "category": "이스포츠 토너먼트 플랫폼",
-        "summary": "실시간 5v5/1v1 대진표, 매치 센터, 파워 랭킹, 팀 프로필과 LFT 보드를 갖춘 다크 모드 MLBB 이스포츠 대회 플랫폼.",
-        "problem": "대회 참가 신청, 실시간 브래킷 추적, 체크인 카운트다운과 팀원 구인 기능을 빠른 이스포츠 UI로 통합하는 것.",
-        "scope": "토너먼트 허브, 라이브 매치 센터, 플레이오프 브래킷, 지역별 랭킹, 팀 상세 페이지 및 포지션별 LFT 필터.",
-        "contribution": "React 19 + TypeScript 기반 이스포츠 UI, 대진표 로직, 커스텀 Motion 프리미티브 및 Express 연동을 구현했습니다.",
-        "role": "프론트엔드"
       },
       "homescope-sg": {
         "category": "부동산 포털",

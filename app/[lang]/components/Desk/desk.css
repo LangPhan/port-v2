@@ -1298,40 +1298,40 @@ html[lang="vi"] .paper-content h3 {
   margin: 13px 3px 3px;
 }
 .paper-project-summary {
-  font-size: 17px;
-  line-height: 1.7;
+  font-size: 15.5px;
+  line-height: 1.58;
   color: #465843;
 }
 .paper-case {
-  margin: 17px 0;
+  margin: 12px 0;
 }
 .paper-case dt {
   font:
-    10px/1.5 ui-monospace,
+    10px/1.4 ui-monospace,
     monospace;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #8d6242;
-  margin: 12px 0 4px;
+  margin: 9px 0 3px;
 }
 .paper-case dd {
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: 14px;
+  line-height: 1.55;
   margin: 0;
 }
 .paper-tech {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 4px;
   padding: 0;
-  margin: 16px 0;
+  margin: 12px 0;
 }
 .paper-tech li {
   font:
-    10px/1.5 ui-monospace,
+    10px/1.4 ui-monospace,
     monospace;
-  padding: 5px 7px;
+  padding: 4px 6px;
   border: 1px solid #a7ae9166;
   border-radius: 3px;
   background: #a4b08e15;
@@ -1344,7 +1344,7 @@ html[lang="vi"] .paper-content h3 {
 }
 .paper-project-links a {
   display: inline-flex;
-  min-height: 44px;
+  min-height: 36px;
   align-items: center;
   gap: 6px;
   font-size: 13px;
@@ -1738,8 +1738,8 @@ html[lang="vi"] .paper-content h3 {
   contain: layout style paint;
   position: absolute;
   top: 0;
-  left: 0;
-  width: calc(var(--segment-width) + 0.35px);
+  left: -0.6px;
+  width: calc(var(--segment-width) + 1.2px);
   height: 570px;
   overflow: hidden;
   backface-visibility: hidden;

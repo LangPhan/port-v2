@@ -55,7 +55,7 @@
     "title": "Ý tưởng thành sản phẩm.",
     "intro": "Tuyển chọn các nền tảng thương mại điện tử AI full-stack, thư viện component chuyển động, studio tự học, trải nghiệm 3D và web biên tập.",
     "featured": "Dự án nổi bật",
-    "more": "Xem thêm 3 dự án",
+    "more": "Xem thêm 2 dự án",
     "details": "Khám phá dự án",
     "visit": "Xem website",
     "external": "mở trong tab mới",
@@ -112,14 +112,6 @@
         "scope": "Chuyên khảo 4 chương tương tác, thước thời gian GSAP 1998–2026, sổ cái công ty con, biểu mẫu liên hệ và trang `/admin` Content Studio.",
         "contribution": "Xây dựng toàn bộ giao diện biên tập Next.js, thước thời gian GSAP, các chương kể chuyện tương tác và hệ thống Content Studio CMS.",
         "role": "Full-stack"
-      },
-      "mlbb-faceit": {
-        "category": "NỀN TẢNG GIẢI ĐẤU ESPORTS",
-        "summary": "Nền tảng giải đấu Mobile Legends: Bang Bang chế độ tối với nhánh đấu 5v5/1v1 trực tiếp, trung tâm trận đấu, bảng xếp hạng và tìm đội LFT.",
-        "problem": "Gom luồng đăng ký giải, theo dõi nhánh đấu trực tiếp, đếm ngược check-in và tìm đồng đội vào một giao diện esports tốc độ cao.",
-        "scope": "Trung tâm giải đấu, phát sóng trận đấu, nhánh playoff, bảng xếp hạng khu vực, hồ sơ đội tuyển và bảng lọc LFT theo vị trí.",
-        "contribution": "Phát triển giao diện React 19 + TypeScript, logic nhánh đấu, bộ component Motion tùy biến và lớp tích hợp Express.",
-        "role": "Frontend"
       },
       "homescope-sg": {
         "category": "CỔNG BẤT ĐỘNG SẢN",

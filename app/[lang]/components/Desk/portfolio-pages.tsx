@@ -281,6 +281,7 @@ export function makePortfolioPages(
           <div className="paper-more">
             {moreProjects.map((project, index) => {
               const item = d.projects.items[project.id] ?? EMPTY_PROJECT_COPY;
+              const href = project.website || project.repository || project.video;
               return (
                 <article key={project.id} id={`project-${project.id}`}>
                   <span className="paper-kicker">
@@ -289,24 +290,18 @@ export function makePortfolioPages(
                   </span>
                   <h3>{project.title}</h3>
                   <p>{item.summary}</p>
-                  <details>
-                    <summary>
-                      {d.projects.details} <span aria-hidden="true">↗</span>
-                    </summary>
-                    <Image
-                      src={project.image}
-                      alt={`${d.projects.preview}: ${project.title}`}
-                      width={project.imageWidth}
-                      height={project.imageHeight}
-                      sizes="300px"
-                      unoptimized={isUnoptimizedSrc(project.image)}
-                    />
-                    <p>{item.scope}</p>
-                    <p>{project.technologies.join(" · ")}</p>
-                    {(project.website || project.repository || project.video) && (
-                      <ProjectLinks project={project} dictionary={d.projects} />
-                    )}
-                  </details>
+                  {href && (
+                    <a
+                      className="paper-link"
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {d.projects.details}
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                      <span className="sr-only"> ({d.projects.external})</span>
+                    </a>
+                  )}
                 </article>
               );
             })}
