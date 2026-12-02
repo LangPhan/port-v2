@@ -26,7 +26,11 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files
+.env
 .env*.local
+
+# dynamic CMS uploads
+/data/uploads/
 
 # vercel
 .vercel

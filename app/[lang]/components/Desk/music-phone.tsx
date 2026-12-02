@@ -100,7 +100,34 @@ export default function MusicPhone() {
       {open && <>
         <div className="phone-lyrics" ref={viewport} role="region" aria-label={copy.lyrics} tabIndex={0}>
           {cues.map((cue, index) => <button type="button" key={`${cue.start}-${index}`} data-cue={index} className={index === active ? "lyric-active" : index < active ? "lyric-past" : ""} aria-current={index === active ? "true" : undefined} onClick={() => seek(cue.start)}>
-            {cue.words ? <span>{cue.words.map((word, i) => <span key={i} className="lyric-word" data-word-active={time >= word.start && time < word.end ? "true" : undefined} style={{ "--word-progress": `${wordProgress(word, time)}%` } as CSSProperties}>{word.text}{" "}</span>)}</span> : cue.text.split("♪").map((line, i) => line.trim() && <span key={i}>{line.trim()}</span>)}
+            {cue.words ? (
+              index === active ? (
+                <span>
+                  {cue.words.map((word, i) => (
+                    <span
+                      key={i}
+                      className="lyric-word"
+                      data-word-active={
+                        time >= word.start && time < word.end ? "true" : undefined
+                      }
+                      style={
+                        {
+                          "--word-progress": `${wordProgress(word, time)}%`,
+                        } as CSSProperties
+                      }
+                    >
+                      {word.text}{" "}
+                    </span>
+                  ))}
+                </span>
+              ) : (
+                <span>{cue.words.map((word) => word.text).join(" ")}</span>
+              )
+            ) : (
+              cue.text
+                .split("♪")
+                .map((line, i) => line.trim() && <span key={i}>{line.trim()}</span>)
+            )}
           </button>)}
         </div>
         <input className="phone-seek" type="range" aria-label={copy.seek} aria-valuetext={`${clock(time)} / ${clock(duration)}`} min={0} max={duration || 1} step={0.1} value={time} onChange={event => seek(Number(event.target.value))} />

@@ -249,6 +249,7 @@ body {
   pointer-events: none;
 }
 .desk-mat {
+  contain: layout style paint;
   position: absolute;
   width: 1080px;
   height: 790px;
@@ -294,6 +295,7 @@ body {
   color: #b8caab85;
 }
 .desk-keyboard {
+  contain: layout style paint;
   position: absolute;
   left: 162px;
   top: 36px;
@@ -798,8 +800,12 @@ body {
   top: 210px;
   width: 340px;
   height: 490px;
-  background: radial-gradient(ellipse at 45% 25%, #ffdb8a88, #ffdb8a00 68%);
-  mix-blend-mode: screen;
+  background: radial-gradient(
+    ellipse at 45% 25%,
+    #ffe39e7a,
+    #ffdb8a24 42%,
+    #ffdb8a00 70%
+  );
   transform: rotate(15deg);
   opacity: var(--desk-light-opacity);
   transition: opacity 0.8s;
@@ -860,12 +866,13 @@ body {
   width: 860px;
   height: 570px;
   transform-style: preserve-3d;
-  transform: translateX(-215px);
-  transition: transform 1s cubic-bezier(0.2, 0.75, 0.2, 1);
+  transform: translate3d(-215px, 0, 0);
+  transition: transform 0.76s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
   touch-action: pan-y pinch-zoom;
 }
 .folio-book.is-open {
-  transform: translateX(0);
+  transform: translate3d(0, 0, 0);
 }
 .book-back {
   position: absolute;
@@ -912,13 +919,16 @@ body {
     transform-origin: right center;
     transform: translateZ(20px) rotateY(180deg);
     backface-visibility: hidden;
-    transition: transform 1s cubic-bezier(0.2, 0.75, 0.2, 1);
+    transition: transform 0.76s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
   }
   .is-open .page-block-left {
     transform: translateZ(0) rotateY(0);
   }
-  .folio-book .book-spreads {
+  .folio-book .book-spreads,
+  .folio-book.is-open .book-spreads {
     visibility: visible;
+    transition: none;
   }
   .book-spread {
     transform-style: preserve-3d;
@@ -927,7 +937,8 @@ body {
     transform-origin: right center;
     transform: translateZ(13px) rotateY(180deg);
     backface-visibility: hidden;
-    transition: transform 1s cubic-bezier(0.2, 0.75, 0.2, 1);
+    transition: transform 0.76s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
   }
   .folio-book.is-open .book-spread > .paper-left {
     transform: translateZ(0) rotateY(0);
@@ -939,9 +950,11 @@ body {
   transform-style: preserve-3d;
   transform: translateZ(5px);
   visibility: hidden;
+  transition: visibility 0s linear 0.36s;
 }
 .is-open .book-spreads {
   visibility: visible;
+  transition: visibility 0s;
 }
 .book-spread {
   display: none;
@@ -952,6 +965,25 @@ body {
 .book-spread.active-spread {
   display: grid;
 }
+.book-spread > .paper-left {
+  grid-column: 1;
+  grid-row: 1;
+}
+.book-spread > .paper-right {
+  grid-column: 2;
+  grid-row: 1;
+}
+.folio-book.is-flipping .book-spread.flip-active {
+  display: grid;
+  pointer-events: none;
+}
+.folio-book.is-flipping .book-spread > .book-paper {
+  visibility: hidden;
+}
+.folio-book.is-flipping .book-spread > .book-paper.flip-underlay-visible {
+  display: block;
+  visibility: visible;
+}
 .book-paper {
   position: relative;
   width: 430px;
@@ -960,6 +992,9 @@ body {
   color: var(--desk-paper-ink);
   overflow: hidden;
   text-align: left;
+}
+.desk-experience:not(.is-reading) .book-spread > .book-paper {
+  contain: layout style paint;
 }
 .paper-left {
   background-image: linear-gradient(90deg, #fff3, transparent 80%, #625b2425);
@@ -1477,7 +1512,8 @@ html[lang="vi"] .paper-content h3 {
   transform: translateZ(26px);
   transform-style: preserve-3d;
   transform-origin: 0 50%;
-  transition: transform 1s cubic-bezier(0.2, 0.75, 0.2, 1);
+  transition: transform 0.76s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 .is-open .book-cover {
   transform: translateZ(-3px) rotateY(-180deg);
@@ -1672,14 +1708,6 @@ html[lang="vi"] .paper-content h3 {
   transform: translateZ(100px);
   cursor: zoom-in;
 }
-.flip-underlay {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  transform: translateZ(9px);
-  pointer-events: none;
-}
 .curved-turn {
   position: absolute;
   inset: 0;
@@ -1695,6 +1723,7 @@ html[lang="vi"] .paper-content h3 {
   height: 570px;
   transform-origin: 0 50%;
   transform-style: preserve-3d;
+  will-change: transform;
 }
 .paper-bone {
   position: absolute;
@@ -1702,9 +1731,11 @@ html[lang="vi"] .paper-content h3 {
   height: 570px;
   transform-origin: 0 50%;
   transform-style: preserve-3d;
+  will-change: transform;
 }
 /* Clip only each face; clipping the hinge chain would flatten its 3D space. */
 .paper-strip {
+  contain: layout style paint;
   position: absolute;
   top: 0;
   left: 0;
@@ -1725,6 +1756,7 @@ html[lang="vi"] .paper-content h3 {
   width: 430px;
   height: 570px;
   border-radius: 0;
+  visibility: visible;
 }
 .curved-turn .paper-content {
   overflow: hidden;
@@ -1733,18 +1765,42 @@ html[lang="vi"] .paper-content h3 {
   position: absolute;
   inset: 0;
   pointer-events: none;
-}
-.turn-shadow-plane {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 570px;
-  overflow: visible;
-  transform: translateZ(-2px);
-}
-.turn-shadow-shape {
-  fill: #202315;
+  background: rgb(24, 31, 19);
   opacity: 0;
+  will-change: opacity;
+}
+.turn-shadow-cast {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 430px;
+  height: 570px;
+  transform-origin: 0 50%;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  background: linear-gradient(
+    90deg,
+    rgba(24, 28, 18, 0) 0%,
+    rgba(24, 28, 18, 0.72) 18%,
+    rgba(24, 28, 18, 0.82) 45%,
+    rgba(24, 28, 18, 0.55) 75%,
+    rgba(24, 28, 18, 0) 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
 }
 .turn-contact-shadow {
   position: absolute;
@@ -1755,6 +1811,7 @@ html[lang="vi"] .paper-content h3 {
   background: linear-gradient(90deg, transparent, #24271965 47%, transparent);
   transform: translateX(-50%) translateZ(-1px);
   opacity: 0;
+  will-change: opacity;
 }
 
 /* Quiet interface outside the scene. */
@@ -2106,12 +2163,18 @@ html[lang="vi"] .paper-content h3 {
   .desk-book-target {
     inset: 0;
   }
-  .folio-book {
+  .folio-book,
+  .folio-book.is-open {
     width: 430px;
     transform: none;
   }
   .book-spread {
     grid-template-columns: 1fr;
+  }
+  .book-spread > .paper-left,
+  .book-spread > .paper-right {
+    grid-column: 1;
+    grid-row: 1;
   }
   .book-paper {
     border-radius: 4px 7px 7px 4px;
@@ -2272,6 +2335,7 @@ html[lang="vi"] .paper-content h3 {
 .is-reading .folio-book {
   position: static;
   transform: none;
+  will-change: auto;
   width: auto;
   height: auto;
 }
@@ -2349,6 +2413,14 @@ html[lang="vi"] .paper-content h3 {
   .folio-book .book-spread > .paper-left,
   .desk-devcard img {
     transition: none !important;
+    will-change: auto !important;
+  }
+  .paper-spine,
+  .paper-bone,
+  .paper-tone,
+  .turn-shadow-cast,
+  .turn-contact-shadow {
+    will-change: auto !important;
   }
   .curved-turn {
     display: none;

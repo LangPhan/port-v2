@@ -1,11 +1,22 @@
 import { ImageResponse } from "next/og";
+import { getPortfolioData } from "../../lib/content-store";
 import { site } from "../../site-config";
 
 export const alt = `${site.name} — ${site.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function SocialImage() {
+export default async function SocialImage() {
+  let active: { name: string; role: string } = {
+    name: site.name,
+    role: site.role,
+  };
+  try {
+    const portfolio = await getPortfolioData();
+    active = { name: portfolio.site.name, role: portfolio.site.role };
+  } catch {
+    /* Fallback to static site config */
+  }
   return new ImageResponse(
     <div
       style={{
@@ -39,7 +50,7 @@ export default function SocialImage() {
           letterSpacing: -4,
         }}
       >
-        {site.name}
+        {active.name}
       </div>
       <div
         style={{
@@ -49,7 +60,7 @@ export default function SocialImage() {
           marginTop: 12,
         }}
       >
-        {site.role}
+        {active.role}
       </div>
       <div
         style={{

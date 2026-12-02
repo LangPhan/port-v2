@@ -5,8 +5,10 @@ import { i18n, isLocale, languageTags, type Locale } from "./i18n-config";
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  // Leave files and platform endpoints alone; they are not locale pages.
+  // Leave admin, API, files and platform endpoints alone; they are not locale pages.
   if (
+    pathname === "/admin" ||
+    pathname.startsWith("/admin/") ||
     pathname.startsWith("/api/") ||
     pathname.startsWith("/_next/") ||
     /\.[^/]+$/.test(pathname)
@@ -32,6 +34,6 @@ export function middleware(request: NextRequest) {
 }
 export const config = {
   matcher: [
-    "/((?!api|_next|favicon.ico|robots.txt|sitemap.xml|opengraph-image).*)",
+    "/((?!api|admin|_next|favicon.ico|robots.txt|sitemap.xml|opengraph-image).*)",
   ],
 };

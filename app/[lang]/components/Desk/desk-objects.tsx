@@ -1,6 +1,20 @@
-// Code-native desk props with the owner's live daily.dev card.
+import { memo } from "react";
 import MusicPhone from "./music-phone";
-export default function DeskObjects() {
+
+const DEFAULT_DAILY_DEV_URL = "https://daily.dev/langdev";
+const DEFAULT_DAILY_DEV_CARD =
+  "https://api.daily.dev/devcards/v2/lPzIHIVjtrZXsQe9MlJxM.png?type=default&r=dya";
+
+type DeskObjectsProps = {
+  dailyDevUrl?: string;
+  dailyDevCardUrl?: string;
+};
+
+// Code-native desk props with the owner's live daily.dev card.
+const DeskObjects = memo(function DeskObjects({
+  dailyDevUrl = DEFAULT_DAILY_DEV_URL,
+  dailyDevCardUrl = DEFAULT_DAILY_DEV_CARD,
+}: DeskObjectsProps) {
   return (
     <>
       <div className="desk-props" aria-hidden="true">
@@ -79,21 +93,24 @@ export default function DeskObjects() {
       <MusicPhone />
       <a
         className="desk-devcard"
-        href="https://daily.dev/langdev"
+        href={dailyDevUrl}
         target="_blank"
         rel="noopener noreferrer"
         draggable={false}
         aria-label="Lang Phan — daily.dev (opens in a new tab)"
       >
         <img
-          src="https://api.daily.dev/devcards/v2/lPzIHIVjtrZXsQe9MlJxM.png?type=default&r=dya"
+          src={dailyDevCardUrl}
           width={648}
           height={914}
           alt="Lang Phan's Dev Card"
+          loading="lazy"
           decoding="async"
           draggable={false}
         />
       </a>
     </>
   );
-}
+});
+
+export default DeskObjects;

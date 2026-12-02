@@ -3,7 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { notFound } from "next/navigation";
 import { getDictionary } from "../../get-dictionary";
 import { i18n, isLocale, languageTags } from "../../i18n-config";
-import { site } from "../../site-config";
+import { getPortfolioData } from "../../lib/content-store";
 import { ThemeProvider } from "./components/theme-provider";
 import "pullcord/pullcord.css";
 import "./global.css";
@@ -20,9 +20,13 @@ export async function generateMetadata({
 }: RouteProps): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const dictionary = await getDictionary(lang);
+  const [dictionary, portfolio] = await Promise.all([
+    getDictionary(lang),
+    getPortfolioData(),
+  ]);
+  const siteInfo = portfolio.site;
   return {
-    metadataBase: new URL(site.url),
+    metadataBase: new URL(siteInfo.url),
     title: dictionary.meta.title,
     description: dictionary.meta.description,
     alternates: {
@@ -37,7 +41,7 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       url: `/${lang}`,
-      siteName: site.name,
+      siteName: siteInfo.name,
       title: dictionary.meta.title,
       description: dictionary.meta.description,
       locale: { en: "en_US", vi: "vi_VN", jp: "ja_JP", kr: "ko_KR" }[lang],
@@ -46,7 +50,7 @@ export async function generateMetadata({
           url: `/${lang}/opengraph-image`,
           width: 1200,
           height: 630,
-          alt: `${site.name} — ${site.role}`,
+          alt: `${siteInfo.name} — ${siteInfo.role}`,
         },
       ],
     },

@@ -27,6 +27,7 @@ import {
 } from "react";
 import type { Dictionary } from "../../../../get-dictionary";
 import type { Locale } from "../../../../i18n-config";
+import type { SiteConfig } from "../../../../lib/content-types";
 import { site } from "../../../../site-config";
 import LocaleSwitcher from "../locale-switcher";
 import ThemePullcord from "../theme-pullcord";
@@ -39,6 +40,8 @@ export type BookChapter = {
   label: string;
   left: ReactNode;
   right: ReactNode;
+  leftAnchors?: string[];
+  rightAnchors?: string[];
 };
 type Flip = { from: number; to: number; direction: "forward" | "backward" };
 type Camera = "intro" | "focus" | "overview";
@@ -48,12 +51,28 @@ export default function PortfolioDesk({
   dictionary,
   copy,
   lang,
+  siteConfig,
 }: {
   chapters: BookChapter[];
   dictionary: Dictionary["navbar"];
   copy: DeskCopy;
   lang: Locale;
+  siteConfig?: SiteConfig;
 }) {
+  const activeSite = siteConfig ?? {
+    name: site.name,
+    role: site.role,
+    email: site.email,
+    url: site.url,
+    githubUrl: "https://github.com/LangPhan",
+    githubLabel: "GitHub / LangPhan",
+    dailyDevUrl: "https://daily.dev/langdev",
+    dailyDevCardUrl:
+      "https://api.daily.dev/devcards/v2/lPzIHIVjtrZXsQe9MlJxM.png?type=default&r=dya",
+    portrait: "/main.png",
+    portraitWidth: 1018,
+    portraitHeight: 1280,
+  };
   const [camera, setCamera] = useState<Camera>("intro");
   const [skipEntrance, setSkipEntrance] = useState(false);
   const [opened, setOpened] = useState(false);
@@ -134,55 +153,60 @@ export default function PortfolioDesk({
   useEffect(() => {
     const node = sceneRef.current;
     if (!node || reading) return;
+    let rafId = 0;
     const resize = () => {
       const { width, height } = node.getBoundingClientRect();
       const narrow = width < 700;
-      setMobile(narrow);
-      setScale({
-        overview: Math.min((width - 28) / 2200, (height - 60) / 1300, 0.9),
-        focus: Math.min(
-          (width - (narrow ? 32 : 100)) / (narrow ? 430 : 920),
-          (height - 50) / 590,
-          1.12,
-        ),
-      });
+      const nextOverview = Math.min(
+        (width - 28) / 2200,
+        (height - 60) / 1300,
+        0.9,
+      );
+      const nextFocus = Math.min(
+        (width - (narrow ? 32 : 100)) / (narrow ? 430 : 920),
+        (height - 50) / 590,
+        1.12,
+      );
+      setMobile((prev) => (prev === narrow ? prev : narrow));
+      setScale((prev) =>
+        Math.abs(prev.overview - nextOverview) < 0.001 &&
+        Math.abs(prev.focus - nextFocus) < 0.001
+          ? prev
+          : { overview: nextOverview, focus: nextFocus },
+      );
     };
     resize();
-    const observer = new ResizeObserver(resize);
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(resize);
+    });
     observer.observe(node);
-    return () => observer.disconnect();
+    return () => {
+      cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
   }, [reading]);
+
+  const findChapterTarget = useCallback(
+    (hash: string): { index: number; side: number } | null => {
+      for (let i = 0; i < chapters.length; i++) {
+        const item = chapters[i];
+        if (item.leftAnchors?.includes(hash)) return { index: i, side: 0 };
+        if (item.rightAnchors?.includes(hash)) return { index: i, side: 1 };
+        if (item.id === hash) return { index: i, side: 0 };
+      }
+      return null;
+    },
+    [chapters],
+  );
 
   useEffect(() => {
     const syncHash = () => {
       syncedHash.current = window.location.hash;
       const hash = window.location.hash.slice(1);
       if (!hash || hash === "top") return;
-      let index = chapters.findIndex((item) => item.id === hash);
-      let side = 0;
-      if (hash === "project-homescope-sg") {
-        index = 2;
-        side = 1;
-      }
-      if (hash === "project-nexops-control") {
-        index = 3;
-        side = 1;
-      }
-      if (hash === "project-learn-fe-path") {
-        index = 4;
-        side = 1;
-      }
-      if (
-        [
-          "project-richard",
-          "project-ai-shoe",
-          "project-app-marketplace",
-        ].includes(hash)
-      ) {
-        index = 5;
-        side = 1;
-      }
-      if (index >= 0) jump(index * 2 + side);
+      const target = findChapterTarget(hash);
+      if (target) jump(target.index * 2 + target.side);
     };
     if (syncedHash.current !== window.location.hash) syncHash();
     window.addEventListener("hashchange", syncHash);
@@ -207,10 +231,7 @@ export default function PortfolioDesk({
         bookRef.current?.focus();
         return;
       }
-      if (
-        chapters.some((item) => item.id === hash) ||
-        hash.startsWith("project-")
-      ) {
+      if (findChapterTarget(hash)) {
         if (reading) return;
         event.preventDefault();
         window.history.replaceState(null, "", `#${hash}`);
@@ -222,7 +243,26 @@ export default function PortfolioDesk({
       window.removeEventListener("hashchange", syncHash);
       document.removeEventListener("click", followChapter);
     };
-  }, [chapters, focusBook, jump, reading]);
+  }, [findChapterTarget, focusBook, jump, reading]);
+
+  // Pre-decode images on current and neighboring spreads so page turns don't stall.
+  useEffect(() => {
+    if (!opened) return;
+    const root = bookRef.current;
+    if (!root) return;
+    [chapter - 1, chapter, chapter + 1, chapter + 2]
+      .filter((idx) => idx >= 0 && idx < chapters.length)
+      .forEach((idx) => {
+        const spread = root.querySelector<HTMLElement>(`[data-spread="${idx}"]`);
+        if (!spread) return;
+        Array.from(spread.querySelectorAll("img")).forEach((img) => {
+          img.loading = "eager";
+          if (typeof img.decode === "function") {
+            void img.decode().catch(() => {});
+          }
+        });
+      });
+  }, [chapter, chapters.length, opened]);
 
   const playPageTurn = useCallback(() => {
     const audio = pageAudioRef.current;
@@ -329,12 +369,12 @@ export default function PortfolioDesk({
 
   async function copyEmail() {
     try {
-      await navigator.clipboard.writeText(site.email);
+      await navigator.clipboard.writeText(activeSite.email);
       setCopied(true);
       clearTimeout(copyTimer.current);
       copyTimer.current = setTimeout(() => setCopied(false), 2400);
     } catch {
-      window.location.href = `mailto:${site.email}`;
+      window.location.href = `mailto:${activeSite.email}`;
     }
   }
 
@@ -351,10 +391,6 @@ export default function PortfolioDesk({
   const style = {
     "--scene-scale": mounted ? activeScale : undefined,
   } as CSSProperties;
-  const pageNodes = (index: number) => [
-    chapters[index].left,
-    chapters[index].right,
-  ];
   const flipFrom = flip ? Math.floor(flip.from / 2) : chapter;
   const flipTo = flip ? Math.floor(flip.to / 2) : chapter;
   const frontLeaf = flip
@@ -367,7 +403,18 @@ export default function PortfolioDesk({
       ? mobile ? flip.to : flipTo * 2
       : mobile ? flip.from : flipFrom * 2
     : 0;
-  const leafNode = (leaf: number) => pageNodes(Math.floor(leaf / 2))[leaf % 2];
+  const isPaperUnderlay = (index: number, side: number) => {
+    if (!flip) return false;
+    if (mobile) {
+      return flip.direction === "forward"
+        ? index === flipTo && side === flip.to % 2
+        : index === flipFrom && side === flip.from % 2;
+    }
+    if (flip.direction === "forward") {
+      return (index === flipFrom && side === 0) || (index === flipTo && side === 1);
+    }
+    return (index === flipTo && side === 0) || (index === flipFrom && side === 1);
+  };
 
   return (
     <div
@@ -394,7 +441,8 @@ export default function PortfolioDesk({
         >
           <span className="brand-mark">đ.</span>
           <span>
-            PHAN VĂN ĐẠT<small>FRONT-END DEVELOPER</small>
+            {activeSite.name.toUpperCase()}
+            <small>{activeSite.role.toUpperCase()}</small>
           </span>
         </a>
         <div className="desk-header-note">
@@ -449,7 +497,7 @@ export default function PortfolioDesk({
 
       <main id="main-content" tabIndex={-1}>
         <h1 className="sr-only">
-          {site.name} — {site.role}
+          {activeSite.name} — {activeSite.role}
         </h1>
         {reading && (
           <div className="reading-intro">
@@ -469,10 +517,13 @@ export default function PortfolioDesk({
             <div className="wood-table">
               <div className="table-edge" />
             </div>
-            <DeskObjects />
+            <DeskObjects
+              dailyDevUrl={activeSite.dailyDevUrl}
+              dailyDevCardUrl={activeSite.dailyDevCardUrl}
+            />
             <div className="book-position">
               <div
-                className={`folio-book${opened ? " is-open" : ""}`}
+                className={`folio-book${opened ? " is-open" : ""}${flip ? " is-flipping" : ""}`}
                 ref={bookRef}
                 tabIndex={-1}
                 aria-label={copy.edition}
@@ -524,13 +575,13 @@ export default function PortfolioDesk({
                   {chapters.map((item, index) => (
                     <div
                       key={item.id}
-                      className={`book-spread${index === chapter ? " active-spread" : ""}`}
+                      className={`book-spread${index === chapter ? " active-spread" : ""}${flip && (index === flipFrom || index === flipTo) ? " flip-active" : ""}`}
                       data-spread={index}
                     >
                       {[item.left, item.right].map((content, side) => (
                         <div
                           key={side}
-                          className={`book-paper paper-${side === 0 ? "left" : "right"}${side === page % 2 ? " active-leaf" : ""}`}
+                          className={`book-paper paper-${side === 0 ? "left" : "right"}${side === page % 2 ? " active-leaf" : ""}${isPaperUnderlay(index, side) ? " flip-underlay-visible" : ""}`}
                           data-paper
                           data-chapter={index}
                           data-leaf={side}
@@ -550,47 +601,9 @@ export default function PortfolioDesk({
                   ))}
                 </div>
                 {flip && (
-                  <div
-                    className={`flip-underlay flip-${flip.direction}`}
-                    ref={(node) => {
-                      node?.setAttribute("inert", "");
-                      node?.querySelectorAll("[id], [aria-labelledby]").forEach(copy => {
-                        copy.removeAttribute("id");
-                        copy.removeAttribute("aria-labelledby");
-                      });
-                    }}
-                    aria-hidden="true"
-                  >
-                    {mobile ? (
-                      <div className="book-paper">
-                        {flip.direction === "forward"
-                          ? pageNodes(flipTo)[flip.to % 2]
-                          : pageNodes(flipFrom)[flip.from % 2]}
-                      </div>
-                    ) : (
-                      pageNodes(flipTo).map((content, side) => (
-                        <div
-                          key={side}
-                          className={`book-paper paper-${side === 0 ? "left" : "right"}`}
-                        >
-                          {(
-                            flip.direction === "forward"
-                              ? side === 1
-                              : side === 0
-                          )
-                            ? content
-                            : pageNodes(flipFrom)[side]}
-                        </div>
-                      ))
-                    )}
-                  </div>
-                )}
-                {flip && (
                   <CurvedPageTurn
                     direction={flip.direction}
                     mobile={mobile}
-                    front={leafNode(frontLeaf)}
-                    back={leafNode(backLeaf)}
                     frontLeaf={frontLeaf}
                     backLeaf={backLeaf}
                     onComplete={() => {
@@ -618,7 +631,7 @@ export default function PortfolioDesk({
                 >
                   <div className="cover-front" aria-hidden={opened}>
                     <div className="cover-topline">
-                      <span>PHAN VĂN ĐẠT</span>
+                      <span>{activeSite.name.toUpperCase()}</span>
                       <span>VOL. 01 / PORTFOLIO</span>
                     </div>
                     <span className="cover-flower" aria-hidden="true">
@@ -633,14 +646,15 @@ export default function PortfolioDesk({
                       </h2>
                       <p>{copy.coverSubtitle}</p>
                       <div className="cover-label-rule" />
-                      <span className="cover-role">{site.role}</span>
+                      <span className="cover-role">{activeSite.role}</span>
                     </div>
                     <span className="cover-bottom">
                       DESIGN &nbsp; / &nbsp; CODE &nbsp; / &nbsp; CURIOSITY
                     </span>
                     <button
                       className="open-book-button"
-                      onClick={() => {
+                      onClick={(event) => {
+                        event.stopPropagation();
                         focusBook();
                         setOpened(true);
                       }}
@@ -811,9 +825,9 @@ export default function PortfolioDesk({
           {reading ? copy.readNote : opened ? copy.help : copy.coverNote}
         </p>
         <div className="desk-contact-shortcut">
-          <a href={`mailto:${site.email}`} aria-label={copy.email}>
+          <a href={`mailto:${activeSite.email}`} aria-label={copy.email}>
             <Mail size={15} aria-hidden="true" />
-            <span>{site.email}</span>
+            <span>{activeSite.email}</span>
           </a>
           <button
             onClick={copyEmail}
@@ -827,7 +841,7 @@ export default function PortfolioDesk({
         </div>
       </main>
       <footer className="desk-footer">
-        <span>© {new Date().getFullYear()} PHAN VĂN ĐẠT</span>
+        <span>© {new Date().getFullYear()} {activeSite.name.toUpperCase()}</span>
         <span>
           BUILT WITH INTENTION <i aria-hidden="true">✳</i>
         </span>

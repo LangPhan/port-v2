@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { PAPER_WIDTH, PAPER_DEPTH_SCALE, paperPose, paperShade, paperShadowPath } from "../app/[lang]/components/Desk/page-turn-math.mjs";
+import { PAPER_WIDTH, PAPER_DEPTH_SCALE, paperPose, paperShade, paperShadowPath, paperShadowMetrics } from "../app/[lang]/components/Desk/page-turn-math.mjs";
 
 const close = (actual, expected, tolerance = 1e-8) => assert.ok(Math.abs(actual - expected) < tolerance, `${actual} ≈ ${expected}`);
 
@@ -69,4 +69,23 @@ test("surface light follows face normals and stays within a legible range", () =
 test("out-of-range animation time is clamped to flat endpoints", () => {
   assert.deepEqual(paperPose(-1, "forward"), paperPose(0, "forward"));
   assert.deepEqual(paperPose(2, "backward"), paperPose(1, "backward"));
+});
+
+test("GPU shadow metrics stay finite, clear at endpoints, and widen mid-turn", () => {
+  for (const direction of ["forward", "backward"]) {
+    const start = paperShadowMetrics(paperPose(0, direction), PAPER_WIDTH);
+    const end = paperShadowMetrics(paperPose(1, direction), PAPER_WIDTH);
+    close(start.opacity, 0);
+    close(end.opacity, 0);
+    close(start.contactOpacity, 0);
+    close(end.contactOpacity, 0);
+
+    const mid = paperShadowMetrics(paperPose(0.5, direction), PAPER_WIDTH);
+    assert.ok(Number.isFinite(mid.left));
+    assert.ok(mid.width > 1);
+    assert.ok(mid.opacity > 0.25);
+    assert.ok(mid.contactOpacity > 0.15);
+    assert.ok(mid.shiftY > 0);
+    assert.ok(mid.lean === 1 || mid.lean === -1);
+  }
 });

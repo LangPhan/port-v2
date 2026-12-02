@@ -1,4 +1,4 @@
-export const PAGE_TURN_MS = 960;
+export const PAGE_TURN_MS = 740;
 export const PAPER_WIDTH = 430;
 export const PAPER_HEIGHT = 570;
 // A shallow desk camera needs less depth than a free-orbit book camera.
@@ -69,4 +69,33 @@ export function paperShadowPath(pose, anchor) {
     return `${x.toFixed(2)},${y.toFixed(2)}`;
   };
   return `M${pose.nodes.map((node) => project(node, false)).join(" L")} L${[...pose.nodes].reverse().map((node) => project(node, true)).join(" L")} Z`;
+}
+
+/**
+ * GPU-compositable shadow box metrics (transform + opacity only, zero SVG/blur repaints).
+ * @param {ReturnType<typeof paperPose>} pose
+ * @param {number} anchor
+ */
+export function paperShadowMetrics(pose, anchor) {
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let maxZ = 0;
+  for (const node of pose.nodes) {
+    const px = anchor + node.x + node.z * 0.34;
+    if (px < minX) minX = px;
+    if (px > maxX) maxX = px;
+    if (node.z > maxZ) maxZ = node.z;
+  }
+  if (!Number.isFinite(minX) || !Number.isFinite(maxX)) {
+    minX = anchor;
+    maxX = anchor + 1;
+  }
+  return {
+    left: minX,
+    width: Math.max(1, maxX - minX),
+    shiftY: Math.max(0, maxZ) * 0.08,
+    opacity: pose.shadowOpacity,
+    contactOpacity: pose.contactOpacity,
+    lean: maxX - anchor >= anchor - minX ? 1 : -1,
+  };
 }

@@ -1,17 +1,38 @@
 import Image from "next/image";
 import { ArrowUpRight, Code2, Layers3, Sparkles } from "lucide-react";
 import type { Dictionary } from "../../../../get-dictionary";
-import { contactHref, site } from "../../../../site-config";
-import portrait from "../../../../public/main.png";
-import { projects, type PortfolioProject } from "../Project/projects";
+import type {
+  PortfolioData,
+  ProjectConfig,
+  ProjectLocaleCopy,
+} from "../../../../lib/content-types";
 import type { DeskCopy } from "./desk-copy";
 import type { BookChapter } from "./portfolio-desk";
 
+const EMPTY_PROJECT_COPY: ProjectLocaleCopy = {
+  category: "",
+  summary: "",
+  problem: "",
+  scope: "",
+  contribution: "",
+  role: "",
+};
+
+function isUnoptimizedSrc(src: string): boolean {
+  return (
+    src.startsWith("/api/uploads/") ||
+    src.startsWith("http://") ||
+    src.startsWith("https://")
+  );
+}
+
 function Folio({
   number,
+  ownerName,
   children,
 }: {
   number: number;
+  ownerName: string;
   children: React.ReactNode;
 }) {
   return (
@@ -22,7 +43,7 @@ function Folio({
       </div>
       {children}
       <div className="paper-folio">
-        <span>PHAN VĂN ĐẠT</span>
+        <span>{ownerName.toUpperCase()}</span>
         <span>{String(number).padStart(2, "0")}</span>
       </div>
     </div>
@@ -33,7 +54,7 @@ function ProjectLinks({
   project,
   dictionary,
 }: {
-  project: PortfolioProject;
+  project: ProjectConfig;
   dictionary: Dictionary["projects"];
 }) {
   return (
@@ -59,22 +80,32 @@ function ProjectLinks({
 export function makePortfolioPages(
   dictionary: Dictionary,
   copy: DeskCopy,
+  portfolio: PortfolioData,
 ): BookChapter[] {
   const d = dictionary;
+  const activeSite = portfolio.site;
+  const ownerName = activeSite.name;
+  const contactHref = `mailto:${activeSite.email}`;
+  const featuredProjects = portfolio.projects.filter((p) => p.featured);
+  const moreProjects = portfolio.projects.filter((p) => !p.featured);
+
   const chapters: BookChapter[] = [
     {
       id: "profile",
       label: copy.about,
       left: (
-        <Folio number={1}>
+        <Folio number={1} ownerName={ownerName}>
           <div className="portrait-paper">
             <span className="paper-tape" />
             <Image
-              src={portrait}
-              alt={site.name}
+              src={activeSite.portrait}
+              alt={activeSite.name}
+              width={activeSite.portraitWidth}
+              height={activeSite.portraitHeight}
               priority
               sizes="(max-width: 700px) 300px, 400px"
               quality={75}
+              unoptimized={isUnoptimizedSrc(activeSite.portrait)}
             />
             <p>
               hello, world. <span>↗</span>
@@ -84,7 +115,7 @@ export function makePortfolioPages(
         </Folio>
       ),
       right: (
-        <Folio number={2}>
+        <Folio number={2} ownerName={ownerName}>
           <section className="paper-about" id="profile" aria-labelledby="folio-about">
             <p className="paper-kicker">01 / {copy.about}</p>
             <h2 id="folio-about">{d.profile.title}</h2>
@@ -104,8 +135,9 @@ export function makePortfolioPages(
     {
       id: "skills",
       label: copy.skills,
+      leftAnchors: ["skills"],
       left: (
-        <Folio number={3}>
+        <Folio number={3} ownerName={ownerName}>
           <section id="skills">
             <p className="paper-kicker">02 / {copy.skills}</p>
             <h2>
@@ -130,11 +162,13 @@ export function makePortfolioPages(
         </Folio>
       ),
       right: (
-        <Folio number={4}>
+        <Folio number={4} ownerName={ownerName}>
           <div className="paper-skills">
             {d.profile.skills.map((skill, index) => (
-              <div key={skill.title}>
-                <span className="paper-kicker">0{index + 1}</span>
+              <div key={`${skill.title}-${index}`}>
+                <span className="paper-kicker">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
                 <h3>{skill.title}</h3>
                 <p>{skill.tools}</p>
                 <a className="paper-link" href={`#${skill.project}`}>
@@ -148,16 +182,20 @@ export function makePortfolioPages(
       ),
     },
   ];
-  projects.slice(0, 3).forEach((project, index) => {
-    const item = d.projects.items[project.id];
+
+  featuredProjects.forEach((project, index) => {
+    const item = d.projects.items[project.id] ?? EMPTY_PROJECT_COPY;
+    const chapterNum = String(index + 3).padStart(2, "0");
     chapters.push({
       id: index === 0 ? "projects" : `project-${project.id}`,
       label: project.title,
+      leftAnchors: index === 0 ? ["projects"] : undefined,
+      rightAnchors: [`project-${project.id}`],
       left: (
-        <Folio number={5 + index * 2}>
+        <Folio number={5 + index * 2} ownerName={ownerName}>
           <section id={index === 0 ? "projects" : undefined}>
             <p className="paper-kicker">
-              0{index + 3} / {copy.work}
+              {chapterNum} / {copy.work}
             </p>
             <h2 className="project-editorial-title">
               {project.title}
@@ -167,8 +205,11 @@ export function makePortfolioPages(
               <Image
                 src={project.image}
                 alt={`${d.projects.preview}: ${project.title}`}
+                width={project.imageWidth}
+                height={project.imageHeight}
                 sizes="(max-width: 700px) 320px, 430px"
                 quality={75}
+                unoptimized={isUnoptimizedSrc(project.image)}
               />
               <figcaption>{item.category}</figcaption>
             </figure>
@@ -176,7 +217,7 @@ export function makePortfolioPages(
         </Folio>
       ),
       right: (
-        <Folio number={6 + index * 2}>
+        <Folio number={6 + index * 2} ownerName={ownerName}>
           <article
             id={`project-${project.id}`}
             aria-labelledby={`folio-${project.id}`}
@@ -201,14 +242,23 @@ export function makePortfolioPages(
       ),
     });
   });
+
+  const featuredCount = featuredProjects.length;
+  const morePageNum = 5 + featuredCount * 2;
+  const contactPageNum = morePageNum + 2;
+
   chapters.push(
     {
       id: "more-work",
       label: copy.more,
+      leftAnchors: ["more-work"],
+      rightAnchors: moreProjects.map((project) => `project-${project.id}`),
       left: (
-        <Folio number={11}>
+        <Folio number={morePageNum} ownerName={ownerName}>
           <section id="more-work">
-            <p className="paper-kicker">06 / {copy.more}</p>
+            <p className="paper-kicker">
+              {String(featuredCount + 3).padStart(2, "0")} / {copy.more}
+            </p>
             <h2>
               {copy.more}
               <span className="orange-period">.</span>
@@ -227,32 +277,39 @@ export function makePortfolioPages(
         </Folio>
       ),
       right: (
-        <Folio number={12}>
+        <Folio number={morePageNum + 1} ownerName={ownerName}>
           <div className="paper-more">
-            {projects.slice(3).map((project, index) => (
-              <article key={project.id} id={`project-${project.id}`}>
-                <span className="paper-kicker">
-                  0{index + 4} / {d.projects.items[project.id].category}
-                </span>
-                <h3>{project.title}</h3>
-                <p>{d.projects.items[project.id].summary}</p>
-                <details>
-                  <summary>
-                    {d.projects.details} <span aria-hidden="true">↗</span>
-                  </summary>
-                  <Image
-                    src={project.image}
-                    alt={`${d.projects.preview}: ${project.title}`}
-                    sizes="300px"
-                  />
-                  <p>{d.projects.items[project.id].scope}</p>
-                  <p>{project.technologies.join(" · ")}</p>
-                  {(project.website || project.repository || project.video) && (
-                    <ProjectLinks project={project} dictionary={d.projects} />
-                  )}
-                </details>
-              </article>
-            ))}
+            {moreProjects.map((project, index) => {
+              const item = d.projects.items[project.id] ?? EMPTY_PROJECT_COPY;
+              return (
+                <article key={project.id} id={`project-${project.id}`}>
+                  <span className="paper-kicker">
+                    {String(featuredCount + index + 1).padStart(2, "0")} /{" "}
+                    {item.category}
+                  </span>
+                  <h3>{project.title}</h3>
+                  <p>{item.summary}</p>
+                  <details>
+                    <summary>
+                      {d.projects.details} <span aria-hidden="true">↗</span>
+                    </summary>
+                    <Image
+                      src={project.image}
+                      alt={`${d.projects.preview}: ${project.title}`}
+                      width={project.imageWidth}
+                      height={project.imageHeight}
+                      sizes="300px"
+                      unoptimized={isUnoptimizedSrc(project.image)}
+                    />
+                    <p>{item.scope}</p>
+                    <p>{project.technologies.join(" · ")}</p>
+                    {(project.website || project.repository || project.video) && (
+                      <ProjectLinks project={project} dictionary={d.projects} />
+                    )}
+                  </details>
+                </article>
+              );
+            })}
           </div>
         </Folio>
       ),
@@ -260,9 +317,12 @@ export function makePortfolioPages(
     {
       id: "contact",
       label: copy.contact,
+      rightAnchors: ["contact"],
       left: (
-        <Folio number={13}>
-          <p className="paper-kicker">07 / {copy.contact}</p>
+        <Folio number={contactPageNum} ownerName={ownerName}>
+          <p className="paper-kicker">
+            {String(featuredCount + 4).padStart(2, "0")} / {copy.contact}
+          </p>
           <h2 className="contact-editorial">{copy.thanks}</h2>
           <span className="contact-asterisk" aria-hidden="true">
             ✳
@@ -271,23 +331,23 @@ export function makePortfolioPages(
         </Folio>
       ),
       right: (
-        <Folio number={14}>
+        <Folio number={contactPageNum + 1} ownerName={ownerName}>
           <section id="contact" aria-labelledby="folio-contact">
             <p className="paper-kicker">{d.contact.eyebrow}</p>
             <h3 id="folio-contact">{d.contact.title}</h3>
             <p className="paper-intro">{d.contact.description}</p>
             <a className="paper-email" href={contactHref}>
-              {site.email}
+              {activeSite.email}
               <ArrowUpRight size={22} aria-hidden="true" />
             </a>
             <p className="paper-small">{d.contact.hint}</p>
             <a
               className="paper-link"
-              href="https://github.com/LangPhan"
+              href={activeSite.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
-              GitHub / LangPhan
+              {activeSite.githubLabel}
               <ArrowUpRight size={18} aria-hidden="true" />
               <span className="sr-only"> ({d.projects.external})</span>
             </a>
@@ -299,5 +359,6 @@ export function makePortfolioPages(
       ),
     },
   );
+
   return chapters;
 }
